@@ -1,0 +1,79 @@
+# Zero Excuse Fitness Online Store
+
+**Author:** Christopher Cruz
+**Course:** SDC260 Web Development I
+**Started:** November 13, 2026
+
+## Purpose
+
+Zero Excuse Fitness is a gym apparel brand built around one message: no excuses, just work. This website is the brand's online store. Customers can shop a men's line (tees, dry-fit shirts, hoodies, sweats, shorts, hats) and a women's line (leggings, sports bras, fitted and crop tees, hoodies, joggers, hats), pick a size and color, add items to a cart, and check out.
+
+The site is built by hand with HTML, CSS and JavaScript. It is designed to be accessible, with readable color contrast (at least 4.5:1), clear navigation and alt text on every product image.
+
+## Pages
+
+| Page | File | Purpose |
+| --- | --- | --- |
+| Home | `index.html` | Hero, Shop Men and Shop Women photo tiles, category buttons, Oversized tile, best sellers |
+| Men | `men.html` | Men's line: category tiles, color and fit filters |
+| Women | `women.html` | Women's line: category tiles, color and fit filters |
+| Oversized | `oversized.html` | Collection of every oversized item |
+| Product | `product.html` | Photos, size and color choices, stock label, Add to Cart |
+| Cart | `cart.html` | Items, quantities and totals |
+| Checkout | `checkout.html` | Shipping and payment form, order confirmation |
+| About | `about.html` | The Zero Excuse story and mission |
+
+## Brand Colors
+
+| Color | Hex | Use |
+| --- | --- | --- |
+| Gym Black | `#0D0D0D` | Page background |
+| Charcoal | `#1E1E1E` | Header, footer, product cards |
+| Chalk White | `#FFFFFF` | Body and button text |
+| Excuse Orange | `#F5A623` | Headings, prices, links |
+| Zero Red | `#B71C1C` | Primary buttons |
+| Bone Cream | `#EDE6D6` | Light section backgrounds |
+| Steel Grey | `#A3A3A3` | Secondary text |
+
+## Feature Roadmap
+
+About 53 hours over five weeks: HTML first (the frame), then CSS (the finish), then JavaScript (the wiring).
+
+### Week 1: Planning and setup (due Nov 15, 2026)
+- [x] Write the proposal, data model and site map (4 hrs)
+- [x] Build the palette in Coolors and test it in WebAIM (1 hr)
+- [x] Create this repository with `index.html` and `README.md` (1 hr)
+
+### Week 2: Page structure, HTML (due Nov 22, 2026)
+- [ ] Build the shared header, nav, promo bar and footer (2 hrs)
+- [ ] Build the Homepage with Shop Men and Shop Women photo tiles, category buttons, the Oversized tile and best sellers (2 hrs)
+- [ ] Build the Men and Women pages, one category view (Women's Leggings) and the Oversized collection page (3 hrs)
+- [ ] Build the Product, Cart, Checkout and About pages (3 hrs)
+- [ ] Add product images with alt text (1 hr)
+
+### Week 3: Brand styling, CSS (due Nov 29, 2026)
+- [ ] Set palette colors and fonts as CSS variables (2 hrs)
+- [ ] Style the header, tiles, product cards and buttons (4 hrs)
+- [ ] Style the forms and add visible focus states (2 hrs)
+
+### Week 4: Responsive layout and visual effects, CSS (due Dec 6, 2026)
+- [ ] Lay out tiles and product grids with Flexbox and Grid (3 hrs)
+- [ ] Add media queries for 3 screen sizes (3 hrs)
+- [ ] Build a mobile menu toggle (2 hrs)
+- [ ] Add the hero image with a slow zoom, off for prefers-reduced-motion (1 hr)
+- [ ] Add the front/back photo flip on hover or tap (2 hrs)
+
+### Week 5: Interactivity and launch, JavaScript (due Dec 13, 2026)
+- [ ] Store products in a JavaScript array and build the Men, Women, category and Oversized pages from it (5 hrs)
+- [ ] Add the gender, color and fit filters, and swap the product photo when a garment color is picked (3 hrs)
+- [ ] Show Sold Out and Low Stock labels from stock counts (1 hr)
+- [ ] Build the cart: add, remove, change quantity, subtotal, shipping and total (4 hrs)
+- [ ] Validate the checkout and email signup forms; show an order confirmation (2 hrs)
+- [ ] Test links and accessibility; publish with GitHub Pages (2 hrs)
+
+### Phase 2 (after the course)
+- Looping hero video with a pause button
+- Full 360° drag-to-spin product viewer
+- Connect real orders to a print-on-demand partner
+- Customer reviews
+- Real payment processing
