@@ -1,8 +1,8 @@
 # Zero Excuse Fitness Online Store
 
-**Author:** Christopher Cruz
-**Course:** SDC260 Web Development I
-**Started:** November 13, 2026
+- **Author:** Christopher Cruz
+- **Course:** SDC260 Web Development I
+- **Started:** November 13, 2026
 
 ## Purpose
 
