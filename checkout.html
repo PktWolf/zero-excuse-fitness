@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+    Assignment: 2.6 Project - Style & Substance
+    Developer: Christopher Cruz
+    Last Updated: November 22, 2026
+    Page: Checkout (checkout.html)
+    Purpose: Checkout page with the shipping and payment form and order summary.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Zero Excuse Fitness</title>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Skip link lets keyboard users jump past the menu -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- ===== PROMO BAR ===== -->
+    <div class="promo-bar">
+        <p>Free shipping on orders over $75 &middot; <a href="men.html">Shop now</a></p>
+    </div>
+
+    <!-- ===== HEADER AND MAIN NAVIGATION (same on every page) ===== -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Zero Excuse Fitness home">
+        </a>
+        <nav aria-label="Main">
+            <ul class="nav-links">
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="oversized.html">Oversized</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html">Cart (2)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main">
+        <section class="page-hero">
+            <h1>Checkout</h1>
+        </section>
+
+        <section class="checkout">
+            <!-- Shipping and payment form (checked with JavaScript in Week 5) -->
+            <form action="checkout.html" class="checkout-form">
+                <fieldset>
+                    <legend>Shipping Address</legend>
+                    <label for="full-name">Full name</label>
+                    <input type="text" id="full-name" name="full-name" autocomplete="name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+
+                    <label for="address">Street address</label>
+                    <input type="text" id="address" name="address" autocomplete="street-address" required>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" autocomplete="address-level2" required>
+                        </div>
+                        <div>
+                            <label for="state">State</label>
+                            <input type="text" id="state" name="state" autocomplete="address-level1" required>
+                        </div>
+                        <div>
+                            <label for="zip">ZIP code</label>
+                            <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Payment</legend>
+                    <label for="card-name">Name on card</label>
+                    <input type="text" id="card-name" name="card-name" autocomplete="cc-name" required>
+
+                    <label for="card-number">Card number</label>
+                    <input type="text" id="card-number" name="card-number" autocomplete="cc-number" inputmode="numeric" required>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="expiry">Expiration (MM/YY)</label>
+                            <input type="text" id="expiry" name="expiry" autocomplete="cc-exp" required>
+                        </div>
+                        <div>
+                            <label for="cvv">Security code</label>
+                            <input type="text" id="cvv" name="cvv" autocomplete="cc-csc" inputmode="numeric" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="button">Place Order</button>
+            </form>
+
+            <!-- Order summary -->
+            <aside class="order-summary" aria-label="Order summary">
+                <h2>Order Summary</h2>
+                <ul class="summary-items">
+                    <li>Zero Excuse Logo Tee &times; 1 <span>$34.99</span></li>
+                    <li>Classic Logo Hoodie &times; 1 <span>$89.99</span></li>
+                </ul>
+                <dl>
+                    <dt>Subtotal</dt>
+                    <dd>$124.98</dd>
+                    <dt>Shipping</dt>
+                    <dd>Free</dd>
+                    <dt>Total</dt>
+                    <dd class="total">$124.98</dd>
+                </dl>
+                <p class="product-meta">Demo store: no real payment is taken.</p>
+            </aside>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+        <nav aria-label="Footer">
+            <ul class="footer-links">
+                <li><a href="men.html">Shop Men</a></li>
+                <li><a href="women.html">Shop Women</a></li>
+                <li><a href="oversized.html">Oversized</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+        <p>No excuses. Just work.</p>
+        <p class="copyright">&copy; 2026 Zero Excuse Fitness &middot; Built by Christopher Cruz</p>
+    </footer>
+</body>
+</html>
