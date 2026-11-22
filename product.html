@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+    Assignment: 2.6 Project - Style & Substance
+    Developer: Christopher Cruz
+    Last Updated: November 22, 2026
+    Page: Product (product.html)
+    Purpose: Product page with photos, color and size choices, and Add to Cart.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Excuse Logo Tee | Zero Excuse Fitness</title>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Skip link lets keyboard users jump past the menu -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- ===== PROMO BAR ===== -->
+    <div class="promo-bar">
+        <p>Free shipping on orders over $75 &middot; <a href="men.html">Shop now</a></p>
+    </div>
+
+    <!-- ===== HEADER AND MAIN NAVIGATION (same on every page) ===== -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Zero Excuse Fitness home">
+        </a>
+        <nav aria-label="Main">
+            <ul class="nav-links">
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="oversized.html">Oversized</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html">Cart (2)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li aria-current="page">Zero Excuse Logo Tee</li>
+            </ol>
+        </nav>
+
+        <!-- Product details: photos on one side, choices on the other -->
+        <article class="product-detail">
+            <div class="product-photos">
+                <img src="images/logo-tee-front.jpg" alt="Front of the black Zero Excuse Logo Tee with the red, orange and white gorilla logo">
+                <img src="images/logo-tee-back.jpg" alt="Back of the black Zero Excuse Logo Tee with EXCUSE above a large white number 0">
+            </div>
+
+            <div class="product-info">
+                <h1>Zero Excuse Logo Tee</h1>
+                <p class="price">$34.99</p>
+                <p>Oversized washed tee with the gorilla-lifter logo on the front and the EXCUSE 0 jersey print on the back. The logo colorway matches each shirt color.</p>
+
+                <!-- Add to Cart form: sends the choices to the cart page -->
+                <form action="cart.html" method="get" class="product-form">
+                    <fieldset>
+                        <legend>Color</legend>
+                        <input type="radio" id="color-black" name="color" value="Washed Black" checked>
+                        <label for="color-black">Washed Black</label>
+                        <input type="radio" id="color-green" name="color" value="Army Green">
+                        <label for="color-green">Army Green</label>
+                        <input type="radio" id="color-grey" name="color" value="Grey">
+                        <label for="color-grey">Grey</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Size</legend>
+                        <input type="radio" id="size-s" name="size" value="S">
+                        <label for="size-s">S</label>
+                        <input type="radio" id="size-m" name="size" value="M">
+                        <label for="size-m">M</label>
+                        <input type="radio" id="size-l" name="size" value="L" checked>
+                        <label for="size-l">L</label>
+                        <input type="radio" id="size-xl" name="size" value="XL">
+                        <label for="size-xl">XL</label>
+                        <input type="radio" id="size-2xl" name="size" value="2XL">
+                        <label for="size-2xl">2XL</label>
+                        <input type="radio" id="size-3xl" name="size" value="3XL">
+                        <label for="size-3xl">3XL</label>
+                    </fieldset>
+
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" max="10">
+
+                    <button type="submit" class="button">Add to Cart</button>
+                </form>
+
+                <!-- Product details list -->
+                <h2>Details</h2>
+                <ul class="detail-list">
+                    <li>Fit: Oversized</li>
+                    <li>Material: 100% cotton, garment washed</li>
+                    <li>Sizes: S&ndash;3XL</li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+        <nav aria-label="Footer">
+            <ul class="footer-links">
+                <li><a href="men.html">Shop Men</a></li>
+                <li><a href="women.html">Shop Women</a></li>
+                <li><a href="oversized.html">Oversized</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+        <p>No excuses. Just work.</p>
+        <p class="copyright">&copy; 2026 Zero Excuse Fitness &middot; Built by Christopher Cruz</p>
+    </footer>
+</body>
+</html>

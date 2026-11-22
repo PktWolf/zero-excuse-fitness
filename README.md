@@ -17,6 +17,7 @@ The site is built by hand with HTML, CSS and JavaScript. It is designed to be ac
 | Home | `index.html` | Hero, Shop Men and Shop Women photo tiles, category buttons, Oversized tile, best sellers |
 | Men | `men.html` | Men's line: category tiles, color and fit filters |
 | Women | `women.html` | Women's line: category tiles, color and fit filters |
+| Women's Leggings | `women-leggings.html` | Category view with color and fit filters |
 | Oversized | `oversized.html` | Collection of every oversized item |
 | Product | `product.html` | Photos, size and color choices, stock label, Add to Cart |
 | Cart | `cart.html` | Items, quantities and totals |
@@ -44,21 +45,26 @@ About 53 hours over five weeks: HTML first (the frame), then CSS (the finish), t
 - [x] Build the palette in Coolors and test it in WebAIM (1 hr)
 - [x] Create this repository with `index.html` and `README.md` (1 hr)
 
-### Week 2: Page structure, HTML (due Nov 22, 2026)
-- [ ] Build the shared header, nav, promo bar and footer (2 hrs)
-- [ ] Build the Homepage with Shop Men and Shop Women photo tiles, category buttons, the Oversized tile and best sellers (2 hrs)
-- [ ] Build the Men and Women pages, one category view (Women's Leggings) and the Oversized collection page (3 hrs)
-- [ ] Build the Product, Cart, Checkout and About pages (3 hrs)
-- [ ] Add product images with alt text (1 hr)
+### Week 2: Page structure (HTML) and brand styling (CSS) (due Nov 22, 2026)
+> Roadmap update: the course's Week 2 project asks for HTML **and** an external stylesheet with a responsive layout, so the core of Week 3 (brand styling) and part of Week 4 (Flexbox layout and media queries) moved into Week 2.
+
+- [x] Build the shared header, nav, promo bar and footer (2 hrs)
+- [x] Build the Homepage with Shop Men and Shop Women photo tiles, category buttons, the Oversized tile and best sellers (2 hrs)
+- [x] Build the Men and Women pages, one category view (Women's Leggings) and the Oversized collection page (3 hrs)
+- [x] Build the Product, Cart, Checkout and About pages (3 hrs)
+- [x] Add product images with alt text; labeled placeholders where photos are still coming (1 hr)
+- [x] Create `css/styles.css` with the brand palette, fonts, header, tiles, product cards, buttons and forms (moved up from Week 3)
+- [x] Lay out tiles and product grids with Flexbox, and add media queries for tablet and phone (moved up from Week 4)
 
 ### Week 3: Brand styling, CSS (due Nov 29, 2026)
 - [ ] Set palette colors and fonts as CSS variables (2 hrs)
-- [ ] Style the header, tiles, product cards and buttons (4 hrs)
-- [ ] Style the forms and add visible focus states (2 hrs)
+- [x] Style the header, tiles, product cards and buttons (4 hrs) - done early in Week 2
+- [ ] Polish the forms; visible focus states are already in place (2 hrs)
+- [ ] Add lifestyle photos to the Shop Men and Shop Women tiles and real product photos
 
 ### Week 4: Responsive layout and visual effects, CSS (due Dec 6, 2026)
-- [ ] Lay out tiles and product grids with Flexbox and Grid (3 hrs)
-- [ ] Add media queries for 3 screen sizes (3 hrs)
+- [x] Lay out tiles and product grids with Flexbox (3 hrs) - done early in Week 2
+- [x] Add media queries for tablet and phone (3 hrs) - done early in Week 2
 - [ ] Build a mobile menu toggle (2 hrs)
 - [ ] Add the hero image with a slow zoom, off for prefers-reduced-motion (1 hr)
 - [ ] Add the front/back photo flip on hover or tap (2 hrs)
