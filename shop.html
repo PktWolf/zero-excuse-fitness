@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+    Assignment: 3.6 Project - Make It Click
+    Developer: Christopher Cruz
+    Last Updated: December 2, 2026
+    Page: Shop All (shop.html)
+    Purpose: Shows every product in the store, built with a JavaScript loop.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All | Zero Excuse Fitness</title>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Skip link lets keyboard users jump past the menu -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- ===== PROMO BAR ===== -->
+    <div class="promo-bar">
+        <p>Free shipping on orders over $75 &middot; Use code <strong>ZEROEXCUSE10</strong> for 10% off &middot; <a href="shop.html">Shop now</a></p>
+    </div>
+
+    <!-- ===== HEADER AND MAIN NAVIGATION (same on every page) ===== -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Zero Excuse Fitness home">
+        </a>
+        <nav aria-label="Main">
+            <ul class="nav-links">
+                <li><a href="shop.html" class="active" aria-current="page">Shop All</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="oversized.html">Oversized</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cartCount">2</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main">
+        <section class="page-hero">
+            <h1>Shop All</h1>
+            <p>Every Zero Excuse piece in one place. Prices update when a coupon is applied at checkout.</p>
+        </section>
+
+        <section class="product-section">
+            <h2 id="shopAllCount">All Products</h2>
+            <!-- Filled in by JavaScript: a loop builds one card for every product -->
+            <div class="product-grid" id="shopAllGrid"></div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+        <nav aria-label="Footer">
+            <ul class="footer-links">
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="men.html">Shop Men</a></li>
+                <li><a href="women.html">Shop Women</a></li>
+                <li><a href="oversized.html">Oversized</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+        <p>No excuses. Just work.</p>
+        <p class="copyright">&copy; 2026 Zero Excuse Fitness &middot; Built by Christopher Cruz</p>
+    </footer>
+</body>
+</html>

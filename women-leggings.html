@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-    Assignment: 2.6 Project - Style & Substance
+    Assignment: 3.6 Project - Make It Click
     Developer: Christopher Cruz
-    Last Updated: November 22, 2026
+    Last Updated: December 2, 2026
     Page: Women's Leggings (women-leggings.html)
-    Purpose: Category view for the women's leggings with color and fit filters.
+    Purpose: Leggings category view with working color and sort filters.
 -->
 <html lang="en">
 <head>
@@ -13,6 +13,7 @@
     <title>Women's Leggings | Zero Excuse Fitness</title>
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <!-- Skip link lets keyboard users jump past the menu -->
@@ -20,7 +21,7 @@
 
     <!-- ===== PROMO BAR ===== -->
     <div class="promo-bar">
-        <p>Free shipping on orders over $75 &middot; <a href="men.html">Shop now</a></p>
+        <p>Free shipping on orders over $75 &middot; Use code <strong>ZEROEXCUSE10</strong> for 10% off &middot; <a href="shop.html">Shop now</a></p>
     </div>
 
     <!-- ===== HEADER AND MAIN NAVIGATION (same on every page) ===== -->
@@ -30,11 +31,13 @@
         </a>
         <nav aria-label="Main">
             <ul class="nav-links">
+                <li><a href="shop.html">Shop All</a></li>
                 <li><a href="men.html">Men</a></li>
                 <li><a href="women.html" class="active" aria-current="page">Women</a></li>
                 <li><a href="oversized.html">Oversized</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="cart.html">Cart (2)</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cartCount">2</span>)</a></li>
             </ul>
         </nav>
     </header>
@@ -55,59 +58,32 @@
             <p>High-waist, squat-proof and made to move.</p>
         </section>
 
-        <!-- Filters (they will sort the products with JavaScript in Week 5) -->
-        <form class="filters" action="#">
+        <!-- Filters: JavaScript rebuilds the grid when a choice changes -->
+        <form class="filters" id="leggingsFilters" action="#">
             <div class="filter">
                 <label for="color">Color</label>
                 <select id="color" name="color">
-                    <option>All colors</option>
-                    <option>Washed Black</option>
-                    <option>Army Green</option>
-                    <option>Grey</option>
+                    <option value="all">All colors</option>
+                    <option value="Washed Black">Washed Black</option>
+                    <option value="Army Green">Army Green</option>
+                    <option value="Grey">Grey</option>
+                    <option value="Dusty Blue">Dusty Blue</option>
                 </select>
             </div>
             <div class="filter">
-                <label for="fit">Fit</label>
-                <select id="fit" name="fit">
-                    <option>All fits</option>
-                    <option>Regular</option>
-                    <option>Oversized</option>
+                <label for="sort">Sort by</label>
+                <select id="sort" name="sort">
+                    <option value="featured">Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
                 </select>
             </div>
         </form>
 
         <!-- Leggings products -->
         <section class="product-section">
-            <h2>3 Products</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: black high-waist leggings with the ZEF monogram on the waistband">Photo coming soon</div>
-                        <h3>No Excuse High-Waist Leggings</h3>
-                    </a>
-                    <p class="price">$54.99</p>
-                    <p class="product-meta">Women &middot; 3 colors</p>
-                </article>
-
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: army green seamless leggings">Photo coming soon</div>
-                        <h3>Seamless Training Leggings</h3>
-                    </a>
-                    <p class="price">$49.99</p>
-                    <p class="product-meta">Women &middot; 2 colors</p>
-                    <p class="stock-label low">Low Stock</p>
-                </article>
-
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: grey leggings with a side phone pocket">Photo coming soon</div>
-                        <h3>Pocket Leggings</h3>
-                    </a>
-                    <p class="price">$52.99</p>
-                    <p class="product-meta">Women &middot; 3 colors</p>
-                </article>
-            </div>
+            <h2 id="leggingsCount">Leggings</h2>
+            <div class="product-grid" id="leggingsGrid"></div>
         </section>
     </main>
 
@@ -115,10 +91,12 @@
     <footer class="site-footer">
         <nav aria-label="Footer">
             <ul class="footer-links">
+                <li><a href="shop.html">Shop All</a></li>
                 <li><a href="men.html">Shop Men</a></li>
                 <li><a href="women.html">Shop Women</a></li>
                 <li><a href="oversized.html">Oversized</a></li>
                 <li><a href="about.html">Our Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
                 <li><a href="cart.html">Cart</a></li>
             </ul>
         </nav>
