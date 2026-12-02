@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-    Assignment: 2.6 Project - Style & Substance
+    Assignment: 3.6 Project - Make It Click
     Developer: Christopher Cruz
-    Last Updated: November 22, 2026
+    Last Updated: December 2, 2026
     Page: Women (women.html)
-    Purpose: Women's line with category tiles and product cards.
+    Purpose: Women's line. Product cards are built by JavaScript from the products array.
 -->
 <html lang="en">
 <head>
@@ -13,6 +13,7 @@
     <title>Women | Zero Excuse Fitness</title>
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <!-- Skip link lets keyboard users jump past the menu -->
@@ -20,7 +21,7 @@
 
     <!-- ===== PROMO BAR ===== -->
     <div class="promo-bar">
-        <p>Free shipping on orders over $75 &middot; <a href="men.html">Shop now</a></p>
+        <p>Free shipping on orders over $75 &middot; Use code <strong>ZEROEXCUSE10</strong> for 10% off &middot; <a href="shop.html">Shop now</a></p>
     </div>
 
     <!-- ===== HEADER AND MAIN NAVIGATION (same on every page) ===== -->
@@ -30,11 +31,13 @@
         </a>
         <nav aria-label="Main">
             <ul class="nav-links">
+                <li><a href="shop.html">Shop All</a></li>
                 <li><a href="men.html">Men</a></li>
                 <li><a href="women.html" class="active" aria-current="page">Women</a></li>
                 <li><a href="oversized.html">Oversized</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="cart.html">Cart (2)</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cartCount">2</span>)</a></li>
             </ul>
         </nav>
     </header>
@@ -44,7 +47,7 @@
         <!-- Page heading -->
         <section class="page-hero page-hero-women">
             <h1>Women</h1>
-            <p>Leggings, sports bras, fitted and crop tees, hoodies, joggers and hats.</p>
+            <p>Leggings, sports bras, crop tees, shorts, hoodies, joggers and hats.</p>
         </section>
 
         <!-- Category tiles for the women's line -->
@@ -54,104 +57,42 @@
                 <li><a href="women-leggings.html">Leggings</a></li>
                 <li><a href="#sports-bras">Sports Bras</a></li>
                 <li><a href="#tees">Tees</a></li>
+                <li><a href="#shorts">Shorts</a></li>
                 <li><a href="#hoodies">Hoodies</a></li>
                 <li><a href="#joggers">Joggers</a></li>
                 <li><a href="#hats">Hats</a></li>
             </ul>
         </section>
 
-        <!-- Sports bras -->
+        <!-- Each grid below is filled in by JavaScript from the products array -->
         <section id="sports-bras" class="product-section">
             <h2>Sports Bras</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: black sports bra with the ZEF monogram">Photo coming soon</div>
-                        <h3>ZEF Sports Bra</h3>
-                    </a>
-                    <p class="price">$39.99</p>
-                    <p class="product-meta">Women &middot; 3 colors</p>
-                </article>
-            </div>
+            <div class="product-grid" id="sports-brasGrid"></div>
         </section>
 
-        <!-- Tees -->
         <section id="tees" class="product-section">
             <h2>Tees</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: apricot crop tee with the one-color black gorilla logo">Photo coming soon</div>
-                        <h3>Logo Crop Tee</h3>
-                    </a>
-                    <p class="price">$30.00</p>
-                    <p class="product-meta">Women &middot; 4 colors</p>
-                </article>
-
-                <article class="product-card">
-                    <a href="product.html">
-                        <img src="images/logo-tee-front.jpg" alt="Black oversized tee with the red, orange and white Zero Excuse Fitness gorilla logo on the front">
-                        <h3>Zero Excuse Logo Tee</h3>
-                    </a>
-                    <p class="price">$34.99</p>
-                    <p class="product-meta">Oversized &middot; 3 colors</p>
-                </article>
-            </div>
+            <div class="product-grid" id="teesGrid"></div>
         </section>
 
-        <!-- Hoodies (unisex items show on both lines) -->
+        <section id="shorts" class="product-section">
+            <h2>Shorts</h2>
+            <div class="product-grid" id="shortsGrid"></div>
+        </section>
+
         <section id="hoodies" class="product-section">
             <h2>Hoodies</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <a href="product.html">
-                        <img src="images/classic-logo-hoodie-black.jpg" alt="Man wearing a black pullover hoodie with the full-color Zero Excuse Fitness gorilla logo on the chest">
-                        <h3>Classic Logo Hoodie</h3>
-                    </a>
-                    <p class="price">$89.99</p>
-                    <p class="product-meta">Unisex &middot; Black</p>
-                    <p class="stock-label low">Low Stock</p>
-                </article>
-
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: coffee brown oversized hoodie with the two-tone logo">Photo coming soon</div>
-                        <h3>Oversized Washed Hoodie</h3>
-                    </a>
-                    <p class="price">$89.99</p>
-                    <p class="product-meta">Oversized &middot; 3 colors</p>
-                </article>
-            </div>
+            <div class="product-grid" id="hoodiesGrid"></div>
         </section>
 
-        <!-- Joggers -->
         <section id="joggers" class="product-section">
             <h2>Joggers</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: black joggers with the ZEF monogram on the leg">Photo coming soon</div>
-                        <h3>ZEF Joggers</h3>
-                    </a>
-                    <p class="price">$59.99</p>
-                    <p class="product-meta">Regular &middot; 2 colors</p>
-                </article>
-            </div>
+            <div class="product-grid" id="joggersGrid"></div>
         </section>
 
-        <!-- Hats -->
         <section id="hats" class="product-section">
             <h2>Hats</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: black dad hat with the ZEF monogram">Photo coming soon</div>
-                        <h3>ZEF Dad Hat</h3>
-                    </a>
-                    <p class="price">$27.99</p>
-                    <p class="product-meta">One size &middot; 3 colors</p>
-                </article>
-            </div>
+            <div class="product-grid" id="hatsGrid"></div>
         </section>
     </main>
 
@@ -159,10 +100,12 @@
     <footer class="site-footer">
         <nav aria-label="Footer">
             <ul class="footer-links">
+                <li><a href="shop.html">Shop All</a></li>
                 <li><a href="men.html">Shop Men</a></li>
                 <li><a href="women.html">Shop Women</a></li>
                 <li><a href="oversized.html">Oversized</a></li>
                 <li><a href="about.html">Our Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
                 <li><a href="cart.html">Cart</a></li>
             </ul>
         </nav>

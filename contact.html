@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+    Assignment: 3.6 Project - Make It Click
+    Developer: Christopher Cruz
+    Last Updated: December 2, 2026
+    Page: Contact (contact.html)
+    Purpose: Contact form with JavaScript validation for the required fields.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Zero Excuse Fitness</title>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Skip link lets keyboard users jump past the menu -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- ===== PROMO BAR ===== -->
+    <div class="promo-bar">
+        <p>Free shipping on orders over $75 &middot; Use code <strong>ZEROEXCUSE10</strong> for 10% off &middot; <a href="shop.html">Shop now</a></p>
+    </div>
+
+    <!-- ===== HEADER AND MAIN NAVIGATION (same on every page) ===== -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Zero Excuse Fitness home">
+        </a>
+        <nav aria-label="Main">
+            <ul class="nav-links">
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="oversized.html">Oversized</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cartCount">2</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main">
+        <section class="page-hero">
+            <h1>Contact Us</h1>
+            <p>Questions about an order, sizing or a collab? Send a message and we will get back to you within 1 to 2 business days.</p>
+        </section>
+
+        <section class="contact">
+            <form id="contactForm" class="checkout-form" novalidate>
+                <fieldset>
+                    <legend>Send a Message</legend>
+                    <div class="field">
+                        <label for="contactName">Full name <span class="optional">(optional)</span></label>
+                        <input type="text" id="contactName" name="contactName" autocomplete="name" aria-describedby="contactName-error">
+                        <p class="error" id="contactName-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="contactEmail">Email address <span class="required" aria-hidden="true">*</span></label>
+                        <input type="email" id="contactEmail" name="contactEmail" autocomplete="email" required aria-describedby="contactEmail-error">
+                        <p class="error" id="contactEmail-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="contactSubject">Subject <span class="optional">(optional)</span></label>
+                        <input type="text" id="contactSubject" name="contactSubject" aria-describedby="contactSubject-error">
+                        <p class="error" id="contactSubject-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="contactMessage">Message <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="contactMessage" name="contactMessage" rows="6" required aria-describedby="contactMessage-error"></textarea>
+                        <p class="error" id="contactMessage-error"></p>
+                    </div>
+                </fieldset>
+                <button type="submit" class="button">Send Message</button>
+            </form>
+            <p class="form-success" id="contactSuccess" role="status"></p>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="site-footer">
+        <nav aria-label="Footer">
+            <ul class="footer-links">
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="men.html">Shop Men</a></li>
+                <li><a href="women.html">Shop Women</a></li>
+                <li><a href="oversized.html">Oversized</a></li>
+                <li><a href="about.html">Our Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+        <p>No excuses. Just work.</p>
+        <p class="copyright">&copy; 2026 Zero Excuse Fitness &middot; Built by Christopher Cruz</p>
+    </footer>
+</body>
+</html>

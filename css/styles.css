@@ -1,7 +1,7 @@
 /*
-    Assignment: 2.6 Project - Style & Substance
+    Assignment: 3.6 Project - Make It Click
     Developer: Christopher Cruz
-    Last Updated: November 22, 2026
+    Last Updated: December 2, 2026
     File: styles.css
     Purpose: One shared stylesheet for every page of the Zero Excuse Fitness
              store. Applies the brand theme from the proposal and a
@@ -21,6 +21,28 @@
 ======================================== */
 
 /* ========================================
+   CSS VARIABLES
+   ----------------------------------------
+   The brand colors and fonts are stored once
+   here and reused everywhere with var().
+======================================== */
+
+:root {
+    --gym-black: #0D0D0D;
+    --charcoal: #1E1E1E;
+    --chalk-white: #FFFFFF;
+    --excuse-orange: #F5A623;
+    --zero-red: #B71C1C;
+    --zero-red-dark: #8E1414;
+    --bone-cream: #EDE6D6;
+    --steel-grey: #A3A3A3;
+    --error-red: #FF6B6B;
+    --success-green: #6FCF97;
+    --font-heading: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+    --font-body: Arial, Helvetica, sans-serif;
+}
+
+/* ========================================
    GLOBAL STYLES
 ======================================== */
 
@@ -30,19 +52,19 @@
 
 body {
     margin: 0;
-    background-color: #0D0D0D; /* Gym Black */
-    color: #FFFFFF; /* Chalk White: 19.43:1 contrast */
-    font-family: Arial, Helvetica, sans-serif; /* Readable body font with backups */
+    background-color: var(--gym-black); /* Gym Black */
+    color: var(--chalk-white); /* Chalk White: 19.43:1 contrast */
+    font-family: var(--font-body); /* Readable body font with backups */
     line-height: 1.6;
 }
 
 /* Headings use a bold, condensed font stack to match the jersey lettering */
 h1, h2, h3 {
-    font-family: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-family: var(--font-heading);
     font-weight: normal;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #F5A623; /* Excuse Orange: 9.58:1 on black */
+    color: var(--excuse-orange); /* Excuse Orange: 9.58:1 on black */
     line-height: 1.1;
     margin: 0 0 12px;
 }
@@ -60,7 +82,7 @@ h3 {
 }
 
 a {
-    color: #F5A623;
+    color: var(--excuse-orange);
 }
 
 img {
@@ -87,8 +109,8 @@ section {
     position: absolute;
     left: -9999px;
     top: 0;
-    background-color: #F5A623;
-    color: #0D0D0D;
+    background-color: var(--excuse-orange);
+    color: var(--gym-black);
     padding: 10px 16px;
     font-weight: bold;
     z-index: 10;
@@ -103,7 +125,7 @@ a:focus,
 button:focus,
 input:focus,
 select:focus {
-    outline: 3px solid #F5A623;
+    outline: 3px solid var(--excuse-orange);
     outline-offset: 3px;
 }
 
@@ -122,7 +144,7 @@ select:focus {
 ======================================== */
 
 .promo-bar {
-    background-color: #B71C1C; /* Zero Red with white text: 6.57:1 */
+    background-color: var(--zero-red); /* Zero Red with white text: 6.57:1 */
     text-align: center;
     font-size: 0.9rem;
     padding: 6px 20px;
@@ -133,7 +155,7 @@ select:focus {
 }
 
 .promo-bar a {
-    color: #FFFFFF;
+    color: var(--chalk-white);
     font-weight: bold;
 }
 
@@ -142,14 +164,14 @@ select:focus {
 ======================================== */
 
 .site-header {
-    background-color: #1E1E1E; /* Charcoal */
+    background-color: var(--charcoal); /* Charcoal */
     display: flex;
     justify-content: space-between; /* Logo on the left, links on the right */
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
     padding: 10px 40px;
-    border-bottom: 3px solid #F5A623;
+    border-bottom: 3px solid var(--excuse-orange);
 }
 
 .logo img {
@@ -166,7 +188,7 @@ select:focus {
 }
 
 .nav-links a {
-    color: #FFFFFF;
+    color: var(--chalk-white);
     text-decoration: none;
     font-weight: bold;
     text-transform: uppercase;
@@ -178,8 +200,8 @@ select:focus {
 /* Hover and current page get an orange underline */
 .nav-links a:hover,
 .nav-links a.active {
-    color: #F5A623;
-    border-bottom-color: #F5A623;
+    color: var(--excuse-orange);
+    border-bottom-color: var(--excuse-orange);
 }
 
 /* ========================================
@@ -188,9 +210,9 @@ select:focus {
 
 .button {
     display: inline-block;
-    background-color: #B71C1C; /* Zero Red: saved for action buttons */
-    color: #FFFFFF;
-    border: 2px solid #B71C1C;
+    background-color: var(--zero-red); /* Zero Red: saved for action buttons */
+    color: var(--chalk-white);
+    border: 2px solid var(--zero-red);
     padding: 12px 28px;
     font-size: 1rem;
     font-weight: bold;
@@ -202,19 +224,19 @@ select:focus {
 }
 
 .button:hover {
-    background-color: #8E1414; /* Darker red on hover */
-    border-color: #8E1414;
+    background-color: var(--zero-red-dark); /* Darker red on hover */
+    border-color: var(--zero-red-dark);
 }
 
 .button-outline {
     background-color: transparent;
-    border-color: #FFFFFF;
+    border-color: var(--chalk-white);
 }
 
 .button-outline:hover {
-    background-color: #FFFFFF;
-    border-color: #FFFFFF;
-    color: #0D0D0D;
+    background-color: var(--chalk-white);
+    border-color: var(--chalk-white);
+    color: var(--gym-black);
 }
 
 .button-row {
@@ -239,7 +261,7 @@ select:focus {
 
 .hero-text h1 {
     font-size: 4.5rem;
-    color: #FFFFFF;
+    color: var(--chalk-white);
 }
 
 .hero-image {
@@ -248,11 +270,11 @@ select:focus {
 
 .hero-image img {
     border-radius: 8px;
-    border: 3px solid #1E1E1E;
+    border: 3px solid var(--charcoal);
 }
 
 .eyebrow {
-    color: #F5A623;
+    color: var(--excuse-orange);
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -271,8 +293,8 @@ select:focus {
     list-style: none;
     margin: 0;
     padding: 16px;
-    background-color: #1E1E1E;
-    border-left: 4px solid #F5A623;
+    background-color: var(--charcoal);
+    border-left: 4px solid var(--excuse-orange);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
@@ -300,27 +322,27 @@ select:focus {
     padding: 24px;
     border-radius: 8px;
     text-decoration: none;
-    border: 2px solid #1E1E1E;
+    border: 2px solid var(--charcoal);
 }
 
 /* Photo tiles: lifestyle photos will replace these gradients */
 .tile-men {
-    background: linear-gradient(135deg, #1E1E1E, #3A2A10);
+    background: linear-gradient(135deg, var(--charcoal), #3A2A10);
 }
 
 .tile-women {
-    background: linear-gradient(135deg, #1E1E1E, #3A1212);
+    background: linear-gradient(135deg, var(--charcoal), #3A1212);
 }
 
 .tile:hover {
-    border-color: #F5A623;
+    border-color: var(--excuse-orange);
 }
 
 .tile-label {
-    font-family: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-family: var(--font-heading);
     font-size: 2.5rem;
     text-transform: uppercase;
-    color: #FFFFFF;
+    color: var(--chalk-white);
 }
 
 .category-buttons,
@@ -336,17 +358,17 @@ select:focus {
 .category-buttons a {
     display: block;
     padding: 10px 22px;
-    border: 2px solid #A3A3A3;
+    border: 2px solid var(--steel-grey);
     border-radius: 30px;
-    color: #FFFFFF;
+    color: var(--chalk-white);
     text-decoration: none;
     font-weight: bold;
 }
 
 .category-buttons a:hover,
 .category-buttons a.highlight {
-    border-color: #F5A623;
-    color: #F5A623;
+    border-color: var(--excuse-orange);
+    color: var(--excuse-orange);
 }
 
 /* Women's page: bigger category tiles */
@@ -356,20 +378,20 @@ select:focus {
 
 .category-tiles a {
     display: block;
-    background-color: #1E1E1E;
+    background-color: var(--charcoal);
     padding: 40px 10px;
     text-align: center;
     border-radius: 8px;
-    border: 2px solid #1E1E1E;
-    color: #FFFFFF;
+    border: 2px solid var(--charcoal);
+    color: var(--chalk-white);
     text-decoration: none;
     font-weight: bold;
     text-transform: uppercase;
 }
 
 .category-tiles a:hover {
-    border-color: #F5A623;
-    color: #F5A623;
+    border-color: var(--excuse-orange);
+    color: var(--excuse-orange);
 }
 
 /* ========================================
@@ -391,14 +413,14 @@ select:focus {
 
 .product-card {
     width: 275px;
-    background-color: #1E1E1E; /* Charcoal: 16.67:1 with white text */
+    background-color: var(--charcoal); /* Charcoal: 16.67:1 with white text */
     border-radius: 8px;
     padding: 12px;
-    border: 2px solid #1E1E1E;
+    border: 2px solid var(--charcoal);
 }
 
 .product-card:hover {
-    border-color: #F5A623;
+    border-color: var(--excuse-orange);
 }
 
 .product-card a {
@@ -411,7 +433,7 @@ select:focus {
     height: 280px;
     object-fit: cover; /* Fills the space without stretching the photo */
     border-radius: 6px;
-    background-color: #FFFFFF;
+    background-color: var(--chalk-white);
 }
 
 /* Gray box used until a real product photo is ready */
@@ -420,8 +442,8 @@ select:focus {
     align-items: center;
     justify-content: center;
     background-color: #2A2A2A;
-    color: #A3A3A3;
-    border: 2px dashed #A3A3A3;
+    color: var(--steel-grey);
+    border: 2px dashed var(--steel-grey);
     font-weight: bold;
     text-align: center;
     padding: 10px;
@@ -429,18 +451,18 @@ select:focus {
 
 .product-card h3 {
     margin: 12px 0 4px;
-    color: #FFFFFF;
+    color: var(--chalk-white);
 }
 
 .price {
-    color: #F5A623;
+    color: var(--excuse-orange);
     font-weight: bold;
     font-size: 1.2rem;
     margin: 0;
 }
 
 .product-meta {
-    color: #A3A3A3; /* Steel Grey: 7.70:1 on black */
+    color: var(--steel-grey); /* Steel Grey: 7.70:1 on black */
     font-size: 0.9rem;
     margin: 0;
 }
@@ -457,17 +479,17 @@ select:focus {
 }
 
 .stock-label.low {
-    background-color: #F5A623;
-    color: #0D0D0D;
+    background-color: var(--excuse-orange);
+    color: var(--gym-black);
 }
 
 .stock-label.sold-out {
-    background-color: #A3A3A3;
-    color: #0D0D0D;
+    background-color: var(--steel-grey);
+    color: var(--gym-black);
 }
 
 .coming-soon {
-    color: #A3A3A3;
+    color: var(--steel-grey);
     font-style: italic;
 }
 
@@ -476,8 +498,8 @@ select:focus {
 ======================================== */
 
 .banner {
-    background-color: #1E1E1E;
-    border-top: 4px solid #B71C1C;
+    background-color: var(--charcoal);
+    border-top: 4px solid var(--zero-red);
     text-align: center;
     padding: 60px 20px;
     margin: 40px 0;
@@ -486,7 +508,7 @@ select:focus {
 
 .banner h2 {
     font-size: 2.5rem;
-    color: #FFFFFF;
+    color: var(--chalk-white);
     margin-bottom: 24px;
 }
 
@@ -514,10 +536,10 @@ input,
 select {
     font-size: 1rem;
     padding: 10px 12px;
-    border: 2px solid #A3A3A3;
+    border: 2px solid var(--steel-grey);
     border-radius: 4px;
-    background-color: #FFFFFF;
-    color: #0D0D0D;
+    background-color: var(--chalk-white);
+    color: var(--gym-black);
 }
 
 label {
@@ -525,14 +547,14 @@ label {
 }
 
 fieldset {
-    border: 2px solid #1E1E1E;
+    border: 2px solid var(--charcoal);
     border-radius: 8px;
     padding: 16px;
     margin: 0 0 20px;
 }
 
 legend {
-    color: #F5A623;
+    color: var(--excuse-orange);
     font-weight: bold;
     text-transform: uppercase;
     padding: 0 6px;
@@ -543,11 +565,11 @@ legend {
 ======================================== */
 
 .page-hero {
-    border-bottom: 2px solid #1E1E1E;
+    border-bottom: 2px solid var(--charcoal);
 }
 
 .page-hero p {
-    color: #A3A3A3;
+    color: var(--steel-grey);
     font-size: 1.1rem;
     margin: 0;
 }
@@ -559,7 +581,7 @@ legend {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    color: #A3A3A3;
+    color: var(--steel-grey);
 }
 
 .breadcrumb li + li::before {
@@ -579,7 +601,7 @@ legend {
 }
 
 .product-section {
-    border-bottom: 1px solid #1E1E1E;
+    border-bottom: 1px solid var(--charcoal);
 }
 
 /* ========================================
@@ -636,7 +658,7 @@ legend {
 }
 
 .detail-list {
-    color: #A3A3A3;
+    color: var(--steel-grey);
 }
 
 /* ========================================
@@ -657,26 +679,26 @@ legend {
 
 .cart-table caption {
     text-align: left;
-    color: #A3A3A3;
+    color: var(--steel-grey);
     padding-bottom: 8px;
 }
 
 .cart-table th {
     text-align: left;
-    color: #F5A623;
+    color: var(--excuse-orange);
     text-transform: uppercase;
-    border-bottom: 2px solid #F5A623;
+    border-bottom: 2px solid var(--excuse-orange);
     padding: 10px;
 }
 
 .cart-table td {
     padding: 14px 10px;
-    border-bottom: 1px solid #1E1E1E;
+    border-bottom: 1px solid var(--charcoal);
     vertical-align: middle;
 }
 
 .cart-table td a {
-    color: #FFFFFF;
+    color: var(--chalk-white);
     font-weight: bold;
 }
 
@@ -692,7 +714,7 @@ legend {
 
 .order-summary {
     width: 35%;
-    background-color: #1E1E1E;
+    background-color: var(--charcoal);
     padding: 24px;
     border-radius: 8px;
 }
@@ -715,7 +737,7 @@ legend {
 }
 
 .order-summary .total {
-    color: #F5A623;
+    color: var(--excuse-orange);
     font-weight: bold;
     font-size: 1.3rem;
 }
@@ -724,7 +746,7 @@ legend {
     list-style: none;
     padding: 0;
     margin: 0 0 12px;
-    border-bottom: 1px solid #A3A3A3;
+    border-bottom: 1px solid var(--steel-grey);
 }
 
 .summary-items li {
@@ -767,15 +789,15 @@ legend {
 
 /* Light section: Bone Cream with black text (15.63:1) */
 .about-light {
-    background-color: #EDE6D6;
-    color: #0D0D0D;
+    background-color: var(--bone-cream);
+    color: var(--gym-black);
     padding: 40px;
     border-radius: 8px;
     margin-top: 40px;
 }
 
 .about-light h2 {
-    color: #0D0D0D; /* Orange fails on cream, so headings switch to black here */
+    color: var(--gym-black); /* Orange fails on cream, so headings switch to black here */
 }
 
 .gorilla-row {
@@ -787,10 +809,10 @@ legend {
 
 .gorilla-card {
     width: 31%;
-    background-color: #1E1E1E;
+    background-color: var(--charcoal);
     padding: 20px;
     border-radius: 8px;
-    border-top: 4px solid #B71C1C;
+    border-top: 4px solid var(--zero-red);
 }
 
 .about-logo {
@@ -803,11 +825,11 @@ legend {
 ======================================== */
 
 .site-footer {
-    background-color: #1E1E1E;
+    background-color: var(--charcoal);
     text-align: center;
     padding: 30px 20px;
     margin-top: 40px;
-    border-top: 3px solid #F5A623;
+    border-top: 3px solid var(--excuse-orange);
 }
 
 .footer-links {
@@ -821,12 +843,153 @@ legend {
 }
 
 .footer-links a {
-    color: #FFFFFF;
+    color: var(--chalk-white);
 }
 
 .copyright {
-    color: #A3A3A3;
+    color: var(--steel-grey);
     font-size: 0.9rem;
+}
+
+/* ========================================
+   FORM FIELDS, ERRORS AND MESSAGES (3.6)
+======================================== */
+
+.field {
+    margin-top: 12px;
+}
+
+.field label {
+    display: block;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+}
+
+textarea {
+    font-size: 1rem;
+    font-family: var(--font-body);
+    padding: 10px 12px;
+    border: 2px solid var(--steel-grey);
+    border-radius: 4px;
+    background-color: var(--chalk-white);
+    color: var(--gym-black);
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 3px solid var(--excuse-orange);
+    outline-offset: 3px;
+}
+
+.required {
+    color: var(--excuse-orange);
+}
+
+.optional,
+.hint {
+    color: var(--steel-grey);
+    font-weight: normal;
+    font-size: 0.85rem;
+}
+
+.hint {
+    margin: 4px 0 0;
+}
+
+/* Red border on a field that failed validation */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border-color: var(--error-red);
+}
+
+.error {
+    color: var(--error-red);
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin: 4px 0 0;
+    min-height: 0;
+}
+
+.form-success,
+.success-text {
+    color: var(--success-green);
+    font-weight: bold;
+}
+
+.error-text {
+    color: var(--error-red);
+    font-weight: bold;
+}
+
+.coupon-row {
+    display: flex;
+    gap: 10px;
+}
+
+.coupon-row input {
+    width: 100%;
+    text-transform: uppercase;
+}
+
+.button-small {
+    padding: 8px 18px;
+}
+
+.coupon-message {
+    margin: 6px 0 0;
+}
+
+/* Sale prices after a coupon */
+.old-price {
+    color: var(--steel-grey);
+    text-decoration: line-through;
+    font-weight: normal;
+    font-size: 0.9em;
+}
+
+.sale-price {
+    color: var(--excuse-orange);
+}
+
+.order-summary .discount {
+    color: var(--success-green);
+}
+
+.checkout-forms {
+    width: 65%;
+}
+
+.checkout-forms .checkout-form {
+    width: 100%;
+}
+
+.order-confirmation {
+    background-color: var(--charcoal);
+    border-top: 4px solid var(--success-green);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.contact {
+    max-width: 700px;
+}
+
+.contact .checkout-form {
+    width: 100%;
+}
+
+.signup .error,
+.signup .form-success {
+    margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .checkout-forms {
+        width: 100%;
+    }
 }
 
 /* ========================================

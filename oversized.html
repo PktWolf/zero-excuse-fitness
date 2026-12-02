@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-    Assignment: 2.6 Project - Style & Substance
+    Assignment: 3.6 Project - Make It Click
     Developer: Christopher Cruz
-    Last Updated: November 22, 2026
+    Last Updated: December 2, 2026
     Page: Oversized (oversized.html)
-    Purpose: Collection page that gathers every oversized item.
+    Purpose: Collection page that shows every oversized product.
 -->
 <html lang="en">
 <head>
@@ -13,6 +13,7 @@
     <title>Oversized Collection | Zero Excuse Fitness</title>
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <!-- Skip link lets keyboard users jump past the menu -->
@@ -20,7 +21,7 @@
 
     <!-- ===== PROMO BAR ===== -->
     <div class="promo-bar">
-        <p>Free shipping on orders over $75 &middot; <a href="men.html">Shop now</a></p>
+        <p>Free shipping on orders over $75 &middot; Use code <strong>ZEROEXCUSE10</strong> for 10% off &middot; <a href="shop.html">Shop now</a></p>
     </div>
 
     <!-- ===== HEADER AND MAIN NAVIGATION (same on every page) ===== -->
@@ -30,11 +31,13 @@
         </a>
         <nav aria-label="Main">
             <ul class="nav-links">
+                <li><a href="shop.html">Shop All</a></li>
                 <li><a href="men.html">Men</a></li>
                 <li><a href="women.html">Women</a></li>
                 <li><a href="oversized.html" class="active" aria-current="page">Oversized</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="cart.html">Cart (2)</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cartCount">2</span>)</a></li>
             </ul>
         </nav>
     </header>
@@ -48,35 +51,8 @@
 
         <section class="product-section">
             <h2>Oversized Fits</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <a href="product.html">
-                        <img src="images/logo-tee-front.jpg" alt="Black oversized tee with the red, orange and white Zero Excuse Fitness gorilla logo on the front">
-                        <h3>Zero Excuse Logo Tee</h3>
-                    </a>
-                    <p class="price">$34.99</p>
-                    <p class="product-meta">Oversized &middot; 3 colors</p>
-                </article>
-
-                <article class="product-card">
-                    <a href="product.html">
-                        <img src="images/logo-tee-back.jpg" alt="Back of a black tee with EXCUSE printed above a large white number 0">
-                        <h3>Excuse 0 Jersey Tee</h3>
-                    </a>
-                    <p class="price">$32.99</p>
-                    <p class="product-meta">Oversized &middot; Black</p>
-                    <p class="stock-label sold-out">Sold Out</p>
-                </article>
-
-                <article class="product-card">
-                    <a href="product.html">
-                        <div class="photo-placeholder" role="img" aria-label="Photo coming soon: coffee brown oversized hoodie with the two-tone logo">Photo coming soon</div>
-                        <h3>Oversized Washed Hoodie</h3>
-                    </a>
-                    <p class="price">$89.99</p>
-                    <p class="product-meta">Oversized &middot; 3 colors</p>
-                </article>
-            </div>
+            <!-- Filled in by JavaScript: every product with fit "oversized" -->
+            <div class="product-grid" id="oversizedGrid"></div>
         </section>
     </main>
 
@@ -84,10 +60,12 @@
     <footer class="site-footer">
         <nav aria-label="Footer">
             <ul class="footer-links">
+                <li><a href="shop.html">Shop All</a></li>
                 <li><a href="men.html">Shop Men</a></li>
                 <li><a href="women.html">Shop Women</a></li>
                 <li><a href="oversized.html">Oversized</a></li>
                 <li><a href="about.html">Our Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
                 <li><a href="cart.html">Cart</a></li>
             </ul>
         </nav>

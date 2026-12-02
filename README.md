@@ -14,14 +14,16 @@ The site is built by hand with HTML, CSS and JavaScript. It is designed to be ac
 
 | Page | File | Purpose |
 | --- | --- | --- |
-| Home | `index.html` | Hero, Shop Men and Shop Women photo tiles, category buttons, Oversized tile, best sellers |
+| Home | `index.html` | Hero, Shop Men and Shop Women photo tiles, category buttons, Oversized tile, best sellers, email signup |
+| Shop All | `shop.html` | Every product, built from the JavaScript products array |
 | Men | `men.html` | Men's line: category tiles, color and fit filters |
 | Women | `women.html` | Women's line: category tiles, color and fit filters |
-| Women's Leggings | `women-leggings.html` | Category view with color and fit filters |
+| Women's Leggings | `women-leggings.html` | Category view with working color filter and price sort |
 | Oversized | `oversized.html` | Collection of every oversized item |
 | Product | `product.html` | Photos, size and color choices, stock label, Add to Cart |
-| Cart | `cart.html` | Items, quantities and totals |
-| Checkout | `checkout.html` | Shipping and payment form, order confirmation |
+| Cart | `cart.html` | Items, quantities and totals (updates as quantities change) |
+| Checkout | `checkout.html` | Shipping form, purchase form with coupon codes, validation, order confirmation |
+| Contact | `contact.html` | Contact form with validation |
 | About | `about.html` | The Zero Excuse story and mission |
 
 ## Brand Colors
@@ -57,7 +59,7 @@ About 53 hours over five weeks: HTML first (the frame), then CSS (the finish), t
 - [x] Lay out tiles and product grids with Flexbox, and add media queries for tablet and phone (moved up from Week 4)
 
 ### Week 3: Brand styling, CSS (due Nov 29, 2026)
-- [ ] Set palette colors and fonts as CSS variables (2 hrs)
+- [x] Set palette colors and fonts as CSS variables (2 hrs) - done in the 3.6 milestone
 - [x] Style the header, tiles, product cards and buttons (4 hrs) - done early in Week 2
 - [ ] Polish the forms; visible focus states are already in place (2 hrs)
 - [ ] Add lifestyle photos to the Shop Men and Shop Women tiles and real product photos
@@ -69,12 +71,24 @@ About 53 hours over five weeks: HTML first (the frame), then CSS (the finish), t
 - [ ] Add the hero image with a slow zoom, off for prefers-reduced-motion (1 hr)
 - [ ] Add the front/back photo flip on hover or tap (2 hrs)
 
+### Week 3 course milestone: 3.6 Make It Click (Dec 2026)
+> Roadmap update: the course's 3.6 project asks for JavaScript product display, form validation and a coupon discount, so most of my Week 5 JavaScript work moved up into this milestone.
+
+- [x] Store 14 products in a JavaScript array and build the Shop All, Men, Women, Leggings, Oversized and Best Sellers grids from it with loops
+- [x] Show Sold Out and Low Stock labels from stock counts
+- [x] Leggings color filter and price sort
+- [x] Cart built from a cart array: change quantity (0 removes), subtotal, discount, shipping and total; cart count in the menu
+- [x] Contact page with a validated contact form (email and message required)
+- [x] Checkout shipping form and purchase form with JavaScript validation (regular expressions) and an order confirmation
+- [x] Coupon codes: ZEROEXCUSE10 (10% off), NOEXCUSES20 (20% off), HOODIE15 (15% off hoodies only); invalid codes are rejected and prices update across the site
+- [x] Email signup validation on the homepage
+
 ### Week 5: Interactivity and launch, JavaScript (due Dec 13, 2026)
-- [ ] Store products in a JavaScript array and build the Men, Women, category and Oversized pages from it (5 hrs)
-- [ ] Add the gender, color and fit filters, and swap the product photo when a garment color is picked (3 hrs)
-- [ ] Show Sold Out and Low Stock labels from stock counts (1 hr)
-- [ ] Build the cart: add, remove, change quantity, subtotal, shipping and total (4 hrs)
-- [ ] Validate the checkout and email signup forms; show an order confirmation (2 hrs)
+- [x] Store products in a JavaScript array and build the Men, Women, category and Oversized pages from it (5 hrs) - done early in 3.6
+- [ ] Add the gender and fit filters, and swap the product photo when a garment color is picked (3 hrs) - color filter done on Leggings
+- [x] Show Sold Out and Low Stock labels from stock counts (1 hr) - done early in 3.6
+- [ ] Build the cart: add from the product page and remove buttons (4 hrs) - quantity changes and totals done in 3.6
+- [x] Validate the checkout and email signup forms; show an order confirmation (2 hrs) - done early in 3.6
 - [ ] Test links and accessibility; publish with GitHub Pages (2 hrs)
 
 ### Phase 2 (after the course)
