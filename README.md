@@ -62,7 +62,8 @@ About 53 hours over five weeks: HTML first (the frame), then CSS (the finish), t
 - [x] Set palette colors and fonts as CSS variables (2 hrs) - done in the 3.6 milestone
 - [x] Style the header, tiles, product cards and buttons (4 hrs) - done early in Week 2
 - [ ] Polish the forms; visible focus states are already in place (2 hrs)
-- [ ] Add lifestyle photos to the Shop Men and Shop Women tiles and real product photos
+- [x] Real product photos for all 14 products (made in Higgsfield in the 4.7 milestone)
+- [ ] Add lifestyle photos to the Shop Men and Shop Women tiles
 
 ### Week 4: Responsive layout and visual effects, CSS (due Dec 6, 2026)
 - [x] Lay out tiles and product grids with Flexbox (3 hrs) - done early in Week 2
