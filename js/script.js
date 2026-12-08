@@ -1,12 +1,13 @@
 /*
-    Assignment: 3.6 Project - Make It Click
+    Assignment: 4.7 Project - Smart Cart
     Developer: Christopher Cruz
-    Last Updated: December 2, 2026
+    Last Updated: December 8, 2026
     File: script.js
     Purpose: Shared JavaScript for every page of the Zero Excuse Fitness store.
-             Stores the products in an array and builds the product cards with
-             loops, runs the cart and coupon code discounts, and validates the
-             contact, signup, shipping and purchase forms before they are sent.
+             Builds the product cards with loops, runs the shopping cart (add,
+             remove, quantities, clear, coupons) and the inventory system that
+             tracks stock, saves the cart and stock in localStorage, validates the
+             forms, and completes checkout with an order confirmation.
 */
 
 /* =========================================
@@ -86,27 +87,41 @@ const coupons = {
    cart page to checkout.
 ========================================= */
 
-let cart = [
-    { id: "logo-tee", quantity: 1, details: "Washed Black · L" },
-    { id: "classic-hoodie", quantity: 1, details: "Black · XL" }
-];
+// The cart starts empty. Each item is { id, quantity, details }
+let cart = [];
 let activeCoupon = "";
 
-// Load a saved cart and coupon if there are any
+// Load the saved cart, coupon and stock counts if there are any
 try {
     const savedCart = localStorage.getItem("zefCart");
     if (savedCart) {
         cart = JSON.parse(savedCart);
     }
     activeCoupon = localStorage.getItem("zefCoupon") || "";
+
+    // Saved stock is stored as { "logo-tee": 24, ... } and copied onto the products
+    const savedStock = JSON.parse(localStorage.getItem("zefStock"));
+    if (savedStock) {
+        for (const product of products) {
+            if (savedStock[product.id] !== undefined) {
+                product.stock = savedStock[product.id];
+            }
+        }
+    }
 } catch (error) {
-    // Storage is blocked in some browsers; the default cart is used instead
+    // Storage is blocked in some browsers; the starting values are used instead
 }
 
+// Saves the cart, coupon and stock so they stay after a refresh
 function saveCart() {
+    const stock = {};
+    for (const product of products) {
+        stock[product.id] = product.stock;
+    }
     try {
         localStorage.setItem("zefCart", JSON.stringify(cart));
         localStorage.setItem("zefCoupon", activeCoupon);
+        localStorage.setItem("zefStock", JSON.stringify(stock));
     } catch (error) {
         // Nothing to do if storage is blocked
     }
@@ -161,10 +176,14 @@ function productCardHTML(product) {
         picture = `<img src="images/${product.image}" alt="${product.alt}">`;
     }
 
-    // Stock label from the stock count
-    let stockLabel = "";
+    // Stock label and button from the stock count
+    let stockLabel = `<p class="stock-label">In stock: ${product.stock}</p>`;
+    let button = `<button type="button" class="button add-to-cart" data-id="${product.id}">Add to Cart</button>`;
+    let cardClass = "product-card";
     if (product.stock === 0) {
-        stockLabel = `<p class="stock-label sold-out">Sold Out</p>`;
+        stockLabel = `<p class="stock-label sold-out">Out of Stock</p>`;
+        button = `<button type="button" class="button add-to-cart" data-id="${product.id}" disabled aria-disabled="true">Out of Stock</button>`;
+        cardClass += " out-of-stock";
     } else if (product.stock <= 5) {
         stockLabel = `<p class="stock-label low">Low Stock: only ${product.stock} left</p>`;
     }
@@ -176,7 +195,7 @@ function productCardHTML(product) {
     }
 
     return `
-        <article class="product-card">
+        <article class="${cardClass}">
             <a href="product.html">
                 ${picture}
                 <h3>${product.name}</h3>
@@ -184,6 +203,7 @@ function productCardHTML(product) {
             <p class="price">${priceHTML(product)}</p>
             <p class="product-meta">${capitalize(product.fit)} &middot; ${colorText}</p>
             ${stockLabel}
+            ${button}
         </article>
     `;
 }
@@ -350,7 +370,7 @@ function showCart() {
 
     body.innerHTML = "";
     if (cart.length === 0) {
-        body.innerHTML = `<tr><td colspan="4">Your cart is empty. <a href="shop.html">Start shopping</a></td></tr>`;
+        body.innerHTML = `<tr><td colspan="5">Your cart is empty. <a href="shop.html">Start shopping</a></td></tr>`;
     }
 
     cart.forEach(function (item, index) {
@@ -368,35 +388,28 @@ function showCart() {
                 </td>
                 <td>${priceHTML(product)}</td>
                 <td>
-                    <label for="qty-${index}" class="visually-hidden">Quantity for ${product.name}</label>
-                    <input type="number" id="qty-${index}" class="qty-input" data-index="${index}" value="${item.quantity}" min="0" max="10">
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn" data-action="decrease" data-index="${index}" aria-label="Remove one ${product.name}">&minus;</button>
+                        <span class="qty-number" aria-label="Quantity">${item.quantity}</span>
+                        <button type="button" class="qty-btn" data-action="increase" data-index="${index}" aria-label="Add one ${product.name}" ${product.stock === 0 ? "disabled" : ""}>+</button>
+                    </div>
                 </td>
                 <td>${formatPrice(getSalePrice(product) * item.quantity)}</td>
+                <td><button type="button" class="remove-btn" data-action="remove" data-index="${index}" aria-label="Remove ${product.name} from cart">Remove</button></td>
             </tr>
         `;
     });
 
-    // When a quantity changes, update the cart (0 removes the item)
-    const qtyInputs = document.querySelectorAll(".qty-input");
-    qtyInputs.forEach(function (input) {
-        input.addEventListener("change", function () {
-            let quantity = parseInt(input.value);
-            if (isNaN(quantity) || quantity < 0) {
-                quantity = 0;
-            }
-            if (quantity > 10) {
-                quantity = 10;
-            }
-            const index = Number(input.dataset.index);
-            if (quantity === 0) {
-                cart.splice(index, 1);
-            } else {
-                cart[index].quantity = quantity;
-            }
-            saveCart();
-            refreshCartViews();
-        });
-    });
+    // Turn off Checkout and Clear Cart when the cart is empty
+    const checkoutLink = document.getElementById("checkoutLink");
+    const clearButton = document.getElementById("clearCart");
+    if (checkoutLink) {
+        checkoutLink.classList.toggle("disabled-link", cart.length === 0);
+        checkoutLink.setAttribute("aria-disabled", cart.length === 0);
+    }
+    if (clearButton) {
+        clearButton.disabled = cart.length === 0;
+    }
 
     showTotals("cartTotals");
 }
@@ -424,6 +437,172 @@ function refreshCartViews() {
     showCheckoutSummary();
     updateCartCount();
 }
+
+/* =========================================
+   ADD TO CART AND INVENTORY
+   -----------------------------------------
+   Adding takes one out of stock. Removing or
+   lowering a quantity puts it back in stock.
+========================================= */
+
+function addToCart(id) {
+    const product = findProduct(id);
+    if (!product || product.stock <= 0) {
+        return; // Out of stock items can't be added
+    }
+
+    product.stock--;
+
+    // Same product already in the cart? Raise the quantity instead of adding a new row
+    let item = null;
+    for (const cartItem of cart) {
+        if (cartItem.id === id) {
+            item = cartItem;
+        }
+    }
+    if (item) {
+        item.quantity++;
+    } else {
+        cart.push({ id: id, quantity: 1, details: product.colors[0] });
+    }
+
+    saveCart();
+    refreshCartViews();
+    showAllProductGrids();
+    showAddedFeedback(product.name);
+}
+
+// delta is +1 or -1
+function changeQuantity(index, delta) {
+    const item = cart[index];
+    const product = findProduct(item.id);
+
+    if (delta > 0) {
+        if (product.stock <= 0) {
+            return; // No more in stock
+        }
+        product.stock--;
+        item.quantity++;
+    } else {
+        product.stock++;
+        item.quantity--;
+        if (item.quantity === 0) {
+            cart.splice(index, 1);
+        }
+    }
+
+    saveCart();
+    refreshCartViews();
+}
+
+function removeItem(index) {
+    const item = cart[index];
+    findProduct(item.id).stock += item.quantity; // Put it all back in stock
+    cart.splice(index, 1);
+    saveCart();
+    refreshCartViews();
+}
+
+function clearCart() {
+    if (cart.length === 0) {
+        return;
+    }
+    for (const item of cart) {
+        findProduct(item.id).stock += item.quantity;
+    }
+    cart = [];
+    saveCart();
+    refreshCartViews();
+}
+
+/* =========================================
+   VISUAL FEEDBACK
+   -----------------------------------------
+   When an item is added, an "Added to cart"
+   message slides up at the bottom of the page
+   and the Cart link in the menu pops and glows
+   orange so the shopper sees the count change.
+========================================= */
+
+const cartToast = document.createElement("div");
+cartToast.className = "cart-toast";
+cartToast.setAttribute("role", "status");
+cartToast.setAttribute("aria-live", "polite");
+document.body.appendChild(cartToast);
+let toastTimer;
+
+function showAddedFeedback(name) {
+    cartToast.innerHTML = `<strong>${name}</strong> added to your cart. <a href="cart.html">View cart</a>`;
+    cartToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => cartToast.classList.remove("show"), 2500);
+
+    const cartLink = document.getElementById("cartCount").parentElement;
+    cartLink.classList.remove("cart-bump");
+    void cartLink.offsetWidth; // Restarts the animation on quick clicks
+    cartLink.classList.add("cart-bump");
+}
+
+/* =========================================
+   OUT OF STOCK TOOLTIP
+   -----------------------------------------
+   Follows the cursor over sold out cards.
+========================================= */
+
+const stockTooltip = document.createElement("div");
+stockTooltip.className = "stock-tooltip";
+stockTooltip.textContent = "Out of Stock";
+stockTooltip.setAttribute("aria-hidden", "true");
+document.body.appendChild(stockTooltip);
+
+document.addEventListener("mousemove", function (event) {
+    if (event.target.closest(".product-card.out-of-stock")) {
+        stockTooltip.style.left = `${event.clientX + 14}px`;
+        stockTooltip.style.top = `${event.clientY + 14}px`;
+        stockTooltip.classList.add("show");
+    } else {
+        stockTooltip.classList.remove("show");
+    }
+});
+
+/* =========================================
+   CLICK HANDLING
+   -----------------------------------------
+   One listener handles Add to Cart, plus,
+   minus, Remove and Clear Cart buttons.
+========================================= */
+
+document.addEventListener("click", function (event) {
+    const button = event.target.closest("button");
+    if (!button || button.disabled) {
+        return;
+    }
+
+    if (button.classList.contains("add-to-cart")) {
+        addToCart(button.dataset.id);
+    }
+
+    const index = Number(button.dataset.index);
+    if (button.dataset.action === "increase") {
+        changeQuantity(index, 1);
+    } else if (button.dataset.action === "decrease") {
+        changeQuantity(index, -1);
+    } else if (button.dataset.action === "remove") {
+        removeItem(index);
+    }
+
+    if (button.id === "clearCart") {
+        clearCart();
+    }
+});
+
+// Checkout link does nothing while the cart is empty
+document.addEventListener("click", function (event) {
+    const link = event.target.closest("#checkoutLink");
+    if (link && cart.length === 0) {
+        event.preventDefault();
+    }
+});
 
 /* =========================================
    COUPON CODE DISCOUNT
@@ -704,13 +883,35 @@ function setUpCheckout() {
         }
         summaryError.textContent = "";
 
-        // Everything is valid: show the confirmation
+        // Everything is valid: build the confirmation
         const totals = calculateTotals();
         const name = document.getElementById("shipName").value.trim();
         const city = document.getElementById("city").value.trim();
         const state = document.getElementById("state").value.trim().toUpperCase();
+        const orderNumber = "ZEF-" + Date.now().toString().slice(-6);
+
+        let itemCount = 0;
+        let itemsHTML = "";
+        for (const item of cart) {
+            const product = findProduct(item.id);
+            itemCount += item.quantity;
+            itemsHTML += `<li>${product.name} &times; ${item.quantity}<span>${formatPrice(getSalePrice(product) * item.quantity)}</span></li>`;
+        }
+
         document.getElementById("confirmationText").textContent =
-            `Thanks, ${name}! Your order total was ${formatPrice(totals.total)}. It ships to ${city}, ${state} in 3 to 5 business days. No excuses, just work.`;
+            `Thanks, ${name}! Order ${orderNumber} is confirmed. ${itemCount} item(s) for ${formatPrice(totals.total)} ship to ${city}, ${state} in 3 to 5 business days. No excuses, just work.`;
+        document.getElementById("confirmationItems").innerHTML = itemsHTML;
+
+        // Save the order, then empty the cart. The stock stays down because it sold.
+        try {
+            localStorage.setItem("zefLastOrder", JSON.stringify({ orderNumber, itemCount, total: totals.total }));
+        } catch (error) {
+            // Storage blocked
+        }
+        cart = [];
+        activeCoupon = "";
+        saveCart();
+        refreshCartViews();
 
         document.getElementById("shippingForm").hidden = true;
         paymentForm.hidden = true;

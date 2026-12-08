@@ -1,11 +1,12 @@
 /*
-    Assignment: 3.6 Project - Make It Click
+    Assignment: 4.7 Project - Smart Cart
     Developer: Christopher Cruz
-    Last Updated: December 2, 2026
+    Last Updated: December 8, 2026
     File: styles.css
     Purpose: One shared stylesheet for every page of the Zero Excuse Fitness
              store. Applies the brand theme from the proposal and a
-             responsive layout for phone, tablet and desktop.
+             responsive layout for phone, tablet and desktop. Also styles the
+             cart controls, out of stock items and add to cart feedback.
 */
 
 /* ========================================
@@ -1077,5 +1078,175 @@ textarea[aria-invalid="true"] {
 
     .about-logo {
         width: 100%;
+    }
+}
+
+/* ========================================
+   4.7 SMART CART
+   Add to Cart buttons, out of stock state,
+   cart controls and add-to-cart feedback
+======================================== */
+
+/* Product cards stack so the button sits at the bottom */
+.product-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card .add-to-cart {
+    margin-top: auto;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+.product-card .stock-label {
+    align-self: flex-start;
+    margin-bottom: 12px;
+}
+
+/* Out of stock: grayed out and the button is turned off */
+.product-card.out-of-stock {
+    opacity: 0.5;
+    filter: grayscale(100%);
+    cursor: not-allowed;
+}
+
+.product-card.out-of-stock:hover {
+    border-color: var(--charcoal);
+}
+
+.add-to-cart:disabled {
+    background-color: var(--steel-grey);
+    color: var(--gym-black);
+    cursor: not-allowed;
+}
+
+/* Tooltip that follows the cursor over sold out items */
+.stock-tooltip {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    background-color: var(--zero-red);
+    color: var(--chalk-white);
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.stock-tooltip.show {
+    opacity: 1;
+}
+
+/* "Added to your cart" message at the bottom of the page */
+.cart-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1000;
+    transform: translate(-50%, 150%);
+    background-color: var(--charcoal);
+    color: var(--chalk-white);
+    border: 2px solid var(--excuse-orange);
+    border-radius: 8px;
+    padding: 12px 20px;
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.cart-toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+.cart-toast a {
+    color: var(--excuse-orange);
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+/* Cart link in the menu pops and glows when an item is added */
+@keyframes cartBump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); color: var(--excuse-orange); }
+    100% { transform: scale(1); }
+}
+
+.cart-bump {
+    display: inline-block;
+    animation: cartBump 0.6s ease;
+}
+
+/* Plus and minus buttons in the cart */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--excuse-orange);
+    background: none;
+    color: var(--chalk-white);
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.qty-btn:hover,
+.qty-btn:focus {
+    background-color: var(--excuse-orange);
+    color: var(--gym-black);
+}
+
+.qty-btn:disabled {
+    border-color: var(--steel-grey);
+    color: var(--steel-grey);
+    background: none;
+    cursor: not-allowed;
+}
+
+.qty-number {
+    min-width: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--error-red);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Clear Cart sits under the Checkout button */
+#clearCart {
+    width: 100%;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+#clearCart:disabled,
+.disabled-link {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Items listed in the order confirmation */
+.order-confirmation .summary-items {
+    margin: 16px 0;
+}
+
+@media (max-width: 800px) {
+    .qty-btn {
+        width: 30px;
+        height: 30px;
     }
 }

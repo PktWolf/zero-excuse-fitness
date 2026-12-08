@@ -83,11 +83,21 @@ About 53 hours over five weeks: HTML first (the frame), then CSS (the finish), t
 - [x] Coupon codes: ZEROEXCUSE10 (10% off), NOEXCUSES20 (20% off), HOODIE15 (15% off hoodies only); invalid codes are rejected and prices update across the site
 - [x] Email signup validation on the homepage
 
+### Week 4 course milestone: 4.7 Smart Cart (Dec 2026)
+Built the full shopping cart and inventory system.
+
+- [x] Add to Cart button on every product card; adding the same item again raises the quantity
+- [x] Cart page: item names, prices and quantities, plus and minus buttons, Remove buttons, Clear Cart and a Checkout button
+- [x] Cart and stock counts saved in localStorage so they stay after a refresh
+- [x] Visual feedback when an item is added: an "added to your cart" message slides up and the Cart link in the menu pops and glows
+- [x] Inventory: adding lowers stock, removing raises it; at zero the card grays out, the button turns off and an Out of Stock tooltip follows the cursor
+- [x] Checkout clears the cart and shows an order confirmation with an order number, the items bought and the total
+
 ### Week 5: Interactivity and launch, JavaScript (due Dec 13, 2026)
 - [x] Store products in a JavaScript array and build the Men, Women, category and Oversized pages from it (5 hrs) - done early in 3.6
 - [ ] Add the gender and fit filters, and swap the product photo when a garment color is picked (3 hrs) - color filter done on Leggings
 - [x] Show Sold Out and Low Stock labels from stock counts (1 hr) - done early in 3.6
-- [ ] Build the cart: add from the product page and remove buttons (4 hrs) - quantity changes and totals done in 3.6
+- [x] Build the cart: add to cart buttons and remove buttons (4 hrs) - finished in the 4.7 milestone
 - [x] Validate the checkout and email signup forms; show an order confirmation (2 hrs) - done early in 3.6
 - [ ] Test links and accessibility; publish with GitHub Pages (2 hrs)
 

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-    Assignment: 3.6 Project - Make It Click
+    Assignment: 4.7 Project - Smart Cart
     Developer: Christopher Cruz
-    Last Updated: December 2, 2026
+    Last Updated: December 8, 2026
     Page: Checkout (checkout.html)
-    Purpose: Checkout with shipping and purchase forms, JavaScript validation and coupon codes.
+    Purpose: Checkout with shipping and purchase forms, JavaScript validation, coupon codes and an order confirmation.
 -->
 <html lang="en">
 <head>
@@ -37,7 +37,7 @@
                 <li><a href="oversized.html">Oversized</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="cart.html">Cart (<span id="cartCount">2</span>)</a></li>
+                <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
             </ul>
         </nav>
     </header>
@@ -143,6 +143,8 @@
                 <section class="order-confirmation" id="orderConfirmation" hidden tabindex="-1">
                     <h2>Order placed!</h2>
                     <p id="confirmationText"></p>
+                    <ul class="summary-items" id="confirmationItems"></ul>
+                    <a href="shop.html" class="button">Keep shopping</a>
                 </section>
             </div>
 
