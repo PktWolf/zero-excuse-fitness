@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-    Assignment: 3.6 Project - Make It Click
+    Assignment: 4.7 Project - Smart Cart
     Developer: Christopher Cruz
-    Last Updated: December 2, 2026
+    Last Updated: December 8, 2026
     Page: Cart (cart.html)
-    Purpose: Shopping cart. Rows and totals are built and updated by JavaScript.
+    Purpose: Shopping cart. JavaScript builds the rows, the plus and minus buttons, Remove and Clear Cart, and the totals.
 -->
 <html lang="en">
 <head>
@@ -37,7 +37,7 @@
                 <li><a href="oversized.html">Oversized</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="cart.html" class="active" aria-current="page">Cart (<span id="cartCount">2</span>)</a></li>
+                <li><a href="cart.html" class="active" aria-current="page">Cart (<span id="cartCount">0</span>)</a></li>
             </ul>
         </nav>
     </header>
@@ -58,6 +58,7 @@
                         <th scope="col">Price</th>
                         <th scope="col">Quantity</th>
                         <th scope="col">Total</th>
+                        <th scope="col"><span class="visually-hidden">Remove</span></th>
                     </tr>
                 </thead>
                 <tbody id="cartItems"></tbody>
@@ -67,7 +68,8 @@
             <aside class="order-summary" aria-label="Order summary">
                 <h2>Order Summary</h2>
                 <dl id="cartTotals"></dl>
-                <a href="checkout.html" class="button">Checkout</a>
+                <a href="checkout.html" class="button" id="checkoutLink">Checkout</a>
+                <button type="button" class="button button-outline" id="clearCart">Clear Cart</button>
                 <a href="shop.html" class="text-link">Keep shopping</a>
             </aside>
         </section>
