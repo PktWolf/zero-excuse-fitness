@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
-    Assignment: 4.7 Project - Smart Cart
+    Assignment: 5.5 Project - Grand Opening
     Developer: Christopher Cruz
-    Last Updated: December 8, 2026
+    Last Updated: December 13, 2026
     Page: Shop All (shop.html)
     Purpose: Shows every product in the store, built with a JavaScript loop.
+             Filters by line (men or women), fit and price.
 -->
 <html lang="en">
 <head>
@@ -29,8 +30,12 @@
         <a href="index.html" class="logo">
             <img src="images/logo.png" alt="Zero Excuse Fitness home">
         </a>
+        <!-- Menu button shows and hides the links on small screens -->
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mainMenu">
+            <span class="menu-icon" aria-hidden="true"></span> Menu
+        </button>
         <nav aria-label="Main">
-            <ul class="nav-links">
+            <ul class="nav-links" id="mainMenu">
                 <li><a href="shop.html" class="active" aria-current="page">Shop All</a></li>
                 <li><a href="men.html">Men</a></li>
                 <li><a href="women.html">Women</a></li>
@@ -48,6 +53,34 @@
             <h1>Shop All</h1>
             <p>Every Zero Excuse piece in one place. Prices update when a coupon is applied at checkout.</p>
         </section>
+
+        <!-- Filters: JavaScript rebuilds the grid when a choice changes -->
+        <form class="filters" id="shopFilters" action="#">
+            <div class="filter">
+                <label for="shopLine">Shop for</label>
+                <select id="shopLine" name="line">
+                    <option value="all">Everyone</option>
+                    <option value="men">Men</option>
+                    <option value="women">Women</option>
+                </select>
+            </div>
+            <div class="filter">
+                <label for="shopFit">Fit</label>
+                <select id="shopFit" name="fit">
+                    <option value="all">All fits</option>
+                    <option value="regular">Regular</option>
+                    <option value="oversized">Oversized</option>
+                </select>
+            </div>
+            <div class="filter">
+                <label for="shopSort">Sort by</label>
+                <select id="shopSort" name="sort">
+                    <option value="featured">Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+        </form>
 
         <section class="product-section">
             <h2 id="shopAllCount">All Products</h2>
@@ -67,6 +100,7 @@
                 <li><a href="about.html">Our Story</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="cart.html">Cart</a></li>
+                <li><a href="network.html">Network Test</a></li>
             </ul>
         </nav>
         <p>No excuses. Just work.</p>

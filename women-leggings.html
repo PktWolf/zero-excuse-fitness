@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
-    Assignment: 4.7 Project - Smart Cart
+    Assignment: 5.5 Project - Grand Opening
     Developer: Christopher Cruz
-    Last Updated: December 8, 2026
+    Last Updated: December 13, 2026
     Page: Women's Leggings (women-leggings.html)
     Purpose: Leggings category view with working color and sort filters.
 -->
@@ -29,8 +29,12 @@
         <a href="index.html" class="logo">
             <img src="images/logo.png" alt="Zero Excuse Fitness home">
         </a>
+        <!-- Menu button shows and hides the links on small screens -->
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mainMenu">
+            <span class="menu-icon" aria-hidden="true"></span> Menu
+        </button>
         <nav aria-label="Main">
-            <ul class="nav-links">
+            <ul class="nav-links" id="mainMenu">
                 <li><a href="shop.html">Shop All</a></li>
                 <li><a href="men.html">Men</a></li>
                 <li><a href="women.html" class="active" aria-current="page">Women</a></li>
@@ -98,6 +102,7 @@
                 <li><a href="about.html">Our Story</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="cart.html">Cart</a></li>
+                <li><a href="network.html">Network Test</a></li>
             </ul>
         </nav>
         <p>No excuses. Just work.</p>

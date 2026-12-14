@@ -1,13 +1,14 @@
 /*
-    Assignment: 4.7 Project - Smart Cart
+    Assignment: 5.5 Project - Grand Opening
     Developer: Christopher Cruz
-    Last Updated: December 8, 2026
+    Last Updated: December 13, 2026
     File: script.js
     Purpose: Shared JavaScript for every page of the Zero Excuse Fitness store.
              Builds the product cards with loops, runs the shopping cart (add,
              remove, quantities, clear, coupons) and the inventory system that
              tracks stock, saves the cart and stock in localStorage, validates the
-             forms, and completes checkout with an order confirmation.
+             forms, and completes checkout with an order confirmation. Also runs the
+             product page, Shop All filters, mobile menu and Network Connection Test.
 */
 
 /* =========================================
@@ -22,48 +23,77 @@ const products = [
     { id: "logo-tee", name: "Zero Excuse Logo Tee", price: 34.99, category: "tees", line: "unisex",
       fit: "oversized", colors: ["Washed Black", "Army Green", "Grey"], stock: 25, bestSeller: true,
       image: "logo-tee-front.jpg",
-      alt: "Black oversized tee with the red, orange and white Zero Excuse Fitness gorilla logo on the front" },
+      alt: "Black oversized tee with the red, orange and white Zero Excuse Fitness gorilla logo on the front",
+      description: "Oversized washed tee with the gorilla-lifter logo on the front and the EXCUSE 0 print on the back.",
+      material: "100% cotton, garment washed",
+      imageBack: "logo-tee-back.jpg", altBack: "Back of the tee with EXCUSE above a large white number 0" },
     { id: "classic-hoodie", name: "Classic Logo Hoodie", price: 89.99, category: "hoodies", line: "unisex",
       fit: "regular", colors: ["Black"], stock: 4, bestSeller: true,
       image: "classic-logo-hoodie-black.jpg",
-      alt: "Man wearing a black pullover hoodie with the full-color Zero Excuse Fitness gorilla logo on the chest" },
+      alt: "Man wearing a black pullover hoodie with the full-color Zero Excuse Fitness gorilla logo on the chest",
+      description: "Heavyweight pullover hoodie with the full-color gorilla logo across the chest.",
+      material: "80% cotton, 20% polyester fleece" },
     { id: "jersey-tee", name: "Excuse 0 Jersey Tee", price: 32.99, category: "tees", line: "men",
       fit: "oversized", colors: ["Black"], stock: 0, bestSeller: true,
       image: "logo-tee-back.jpg",
-      alt: "Back of a black tee with EXCUSE printed above a large white number 0" },
+      alt: "Back of a black tee with EXCUSE printed above a large white number 0",
+      description: "Oversized tee with the EXCUSE 0 jersey print across the back.",
+      material: "100% cotton" },
     { id: "dryfit-shirt", name: "Dry-Fit Training Shirt", price: 30.00, category: "tees", line: "men",
       fit: "regular", colors: ["Grey", "Black", "Army Green", "White"], stock: 18, bestSeller: true,
-      image: "dryfit-shirt.jpg", alt: "Grey dry-fit training shirt with the Zero Excuse logo on the left chest" },
+      image: "dryfit-shirt.jpg", alt: "Grey dry-fit training shirt with the Zero Excuse logo on the left chest",
+      description: "Lightweight moisture-wicking shirt made for hard sessions.",
+      material: "Polyester dry-fit" },
     { id: "washed-hoodie", name: "Oversized Washed Hoodie", price: 89.99, category: "hoodies", line: "unisex",
       fit: "oversized", colors: ["Coffee Brown", "Washed Black", "Grey"], stock: 9,
-      image: "washed-hoodie.jpg", alt: "Coffee brown oversized hoodie with a large Zero Excuse logo" },
+      image: "washed-hoodie.jpg", alt: "Coffee brown oversized hoodie with a large Zero Excuse logo",
+      description: "Dropped-shoulder oversized hoodie with a garment-washed finish.",
+      material: "100% cotton fleece, garment washed" },
     { id: "zef-joggers", name: "ZEF Joggers", price: 59.99, category: "sweats", line: "unisex",
       fit: "regular", colors: ["Black", "Grey"], stock: 12,
-      image: "zef-joggers.jpg", alt: "Black joggers with the Zero Excuse logo on the upper leg" },
+      image: "zef-joggers.jpg", alt: "Black joggers with the Zero Excuse logo on the upper leg",
+      description: "Tapered fleece joggers with a drawstring waist and zip-free side pockets.",
+      material: "80% cotton, 20% polyester fleece" },
     { id: "training-shorts", name: "Training Shorts", price: 34.99, category: "shorts", line: "men",
       fit: "regular", colors: ["Black", "Army Green"], stock: 15,
-      image: "training-shorts.jpg", alt: "Black training shorts with the Zero Excuse logo on the leg" },
+      image: "training-shorts.jpg", alt: "Black training shorts with the Zero Excuse logo on the leg",
+      description: "7-inch training shorts with an elastic drawstring waist.",
+      material: "Polyester mesh" },
     { id: "dad-hat", name: "ZEF Dad Hat", price: 27.99, category: "hats", line: "unisex",
       fit: "regular", colors: ["Black", "Sand", "Army Green"], stock: 30,
-      image: "dad-hat.jpg", alt: "Black dad hat with an embroidered Zero Excuse logo" },
+      image: "dad-hat.jpg", alt: "Black dad hat with an embroidered Zero Excuse logo",
+      description: "Unstructured cotton dad hat with an embroidered logo patch.",
+      material: "100% cotton twill" },
     { id: "high-waist-leggings", name: "No Excuse High-Waist Leggings", price: 54.99, category: "leggings", line: "women",
       fit: "regular", colors: ["Washed Black", "Army Green", "Grey"], stock: 20,
-      image: "high-waist-leggings.jpg", alt: "Washed black high-waist leggings with a white logo on the back waistband" },
+      image: "high-waist-leggings.jpg", alt: "Washed black high-waist leggings with a white logo on the back waistband",
+      description: "Squat-proof high-waist leggings with the logo on the back waistband.",
+      material: "Nylon and spandex" },
     { id: "seamless-leggings", name: "Seamless Training Leggings", price: 49.99, category: "leggings", line: "women",
       fit: "regular", colors: ["Army Green", "Dusty Blue"], stock: 3,
-      image: "seamless-leggings.jpg", alt: "Army green seamless leggings with a white logo on the hip" },
+      image: "seamless-leggings.jpg", alt: "Army green seamless leggings with a white logo on the hip",
+      description: "Ribbed seamless leggings with contour lines that move with you.",
+      material: "Seamless nylon and spandex" },
     { id: "pocket-leggings", name: "Pocket Leggings", price: 52.99, category: "leggings", line: "women",
       fit: "regular", colors: ["Grey", "Washed Black", "Dusty Blue"], stock: 14,
-      image: "pocket-leggings.jpg", alt: "Grey leggings with side phone pockets and a white logo" },
+      image: "pocket-leggings.jpg", alt: "Grey leggings with side phone pockets and a white logo",
+      description: "High-waist leggings with deep side pockets for your phone.",
+      material: "Nylon and spandex" },
     { id: "sports-bra", name: "ZEF Sports Bra", price: 39.99, category: "sports-bras", line: "women",
       fit: "regular", colors: ["Black", "Dusty Blue", "Red"], stock: 16,
-      image: "sports-bra.jpg", alt: "Black racerback sports bra with a white logo on the band" },
+      image: "sports-bra.jpg", alt: "Black racerback sports bra with a white logo on the band",
+      description: "Medium-support racerback sports bra with a wide underband.",
+      material: "Nylon and spandex" },
     { id: "crop-tee", name: "Logo Crop Tee", price: 30.00, category: "tees", line: "women",
       fit: "regular", colors: ["Apricot", "Black", "White", "Pink"], stock: 22,
-      image: "crop-tee.jpg", alt: "Apricot crop tee with a black Zero Excuse logo" },
+      image: "crop-tee.jpg", alt: "Apricot crop tee with a black Zero Excuse logo",
+      description: "Boxy cropped cotton tee with the one-color gorilla logo.",
+      material: "100% cotton" },
     { id: "biker-shorts", name: "Seamless Biker Shorts", price: 36.99, category: "shorts", line: "women",
       fit: "regular", colors: ["Dusty Blue", "Black", "Hot Pink"], stock: 5,
-      image: "biker-shorts.jpg", alt: "Dusty blue biker shorts with a white logo on the leg" }
+      image: "biker-shorts.jpg", alt: "Dusty blue biker shorts with a white logo on the leg",
+      description: "Seamless high-waist biker shorts with a 6-inch inseam.",
+      material: "Seamless nylon and spandex" }
 ];
 
 /* =========================================
@@ -176,6 +206,15 @@ function productCardHTML(product) {
         picture = `<img src="images/${product.image}" alt="${product.alt}">`;
     }
 
+    // Products with a back photo flip to it on hover or tap
+    if (product.imageBack) {
+        picture = `
+            <span class="photo-flip">
+                <img src="images/${product.image}" alt="${product.alt}" class="photo-front">
+                <img src="images/${product.imageBack}" alt="${product.altBack}" class="photo-back">
+            </span>`;
+    }
+
     // Stock label and button from the stock count
     let stockLabel = `<p class="stock-label">In stock: ${product.stock}</p>`;
     let button = `<button type="button" class="button add-to-cart" data-id="${product.id}">Add to Cart</button>`;
@@ -196,7 +235,7 @@ function productCardHTML(product) {
 
     return `
         <article class="${cardClass}">
-            <a href="product.html">
+            <a href="product.html?id=${product.id}">
                 ${picture}
                 <h3>${product.name}</h3>
             </a>
@@ -242,12 +281,8 @@ function filterProducts(test) {
 
 // Fills every product grid that exists on the current page
 function showAllProductGrids() {
-    // Shop All: every product
-    renderProducts("shopAllGrid", products);
-    const shopAllCount = document.getElementById("shopAllCount");
-    if (shopAllCount) {
-        shopAllCount.textContent = `All Products (${products.length})`;
-    }
+    // Shop All: every product, narrowed by the line, fit and sort filters
+    showShopAll();
 
     // Home page best sellers
     renderProducts("bestSellerGrid", filterProducts(p => p.bestSeller));
@@ -279,6 +314,39 @@ function showAllProductGrids() {
 
     // Leggings page (with filters)
     showLeggings();
+}
+
+/* =========================================
+   SHOP ALL FILTERS
+   Shop for (men or women), fit and price sort
+========================================= */
+
+function showShopAll() {
+    const lineSelect = document.getElementById("shopLine");
+    if (!document.getElementById("shopAllGrid")) {
+        return;
+    }
+
+    let list = products.slice(); // copy so sorting doesn't change the real array
+    if (lineSelect) {
+        const line = lineSelect.value;
+        const fit = document.getElementById("shopFit").value;
+        const sort = document.getElementById("shopSort").value;
+
+        // Unisex pieces show up for both men and women
+        list = list.filter(p => (line === "all" || p.line === line || p.line === "unisex") &&
+                                (fit === "all" || p.fit === fit));
+
+        if (sort === "low") {
+            list.sort((a, b) => a.price - b.price);
+        } else if (sort === "high") {
+            list.sort((a, b) => b.price - a.price);
+        }
+    }
+
+    renderProducts("shopAllGrid", list);
+    const heading = list.length === products.length ? "All Products" : "Matching Products";
+    document.getElementById("shopAllCount").textContent = `${heading} (${list.length})`;
 }
 
 /* =========================================
@@ -383,7 +451,7 @@ function showCart() {
             <tr>
                 <td>
                     ${thumb}
-                    <a href="product.html">${product.name}</a>
+                    <a href="product.html?id=${product.id}">${product.name}</a>
                     <span class="product-meta">${item.details}</span>
                 </td>
                 <td>${priceHTML(product)}</td>
@@ -445,30 +513,36 @@ function refreshCartViews() {
    lowering a quantity puts it back in stock.
 ========================================= */
 
-function addToCart(id) {
+// details is the color and size, like "Grey · L". Cards use the first color.
+function addToCart(id, details, quantity = 1) {
     const product = findProduct(id);
     if (!product || product.stock <= 0) {
         return; // Out of stock items can't be added
     }
+    if (!details) {
+        details = product.colors[0];
+    }
+    quantity = Math.min(quantity, product.stock); // can't buy more than what is left
 
-    product.stock--;
+    product.stock -= quantity;
 
-    // Same product already in the cart? Raise the quantity instead of adding a new row
+    // Same product, color and size already in the cart? Raise the quantity instead
     let item = null;
     for (const cartItem of cart) {
-        if (cartItem.id === id) {
+        if (cartItem.id === id && cartItem.details === details) {
             item = cartItem;
         }
     }
     if (item) {
-        item.quantity++;
+        item.quantity += quantity;
     } else {
-        cart.push({ id: id, quantity: 1, details: product.colors[0] });
+        cart.push({ id: id, quantity: quantity, details: details });
     }
 
     saveCart();
     refreshCartViews();
     showAllProductGrids();
+    setUpProductPage();
     showAddedFeedback(product.name);
 }
 
@@ -972,14 +1046,210 @@ function setUpSignup() {
 }
 
 /* =========================================
+   PRODUCT PAGE
+   Reads ?id= from the address and builds the
+   page from that product's object
+========================================= */
+
+function setUpProductPage() {
+    const detail = document.getElementById("productDetail");
+    if (!detail) {
+        return;
+    }
+
+    const id = new URLSearchParams(location.search).get("id") || "logo-tee";
+    const product = findProduct(id);
+    if (!product) {
+        detail.innerHTML = `<p>Sorry, that product wasn't found. <a href="shop.html">Back to Shop All</a></p>`;
+        return;
+    }
+
+    document.title = `${product.name} | Zero Excuse Fitness`;
+    document.getElementById("crumbName").textContent = product.name;
+    document.getElementById("productName").textContent = product.name;
+    document.getElementById("productPrice").innerHTML = priceHTML(product);
+    document.getElementById("productDescription").textContent = product.description;
+
+    // Photos: front, plus the back if there is one
+    let photos = `<img src="images/${product.image}" alt="${product.alt}">`;
+    if (product.imageBack) {
+        photos += `<img src="images/${product.imageBack}" alt="${product.altBack}">`;
+    }
+    document.getElementById("productPhotos").innerHTML = photos;
+
+    // Stock label and button
+    const stock = document.getElementById("productStock");
+    const addButton = document.getElementById("productAdd");
+    stock.classList.remove("low", "sold-out");
+    if (product.stock === 0) {
+        stock.textContent = "Out of Stock";
+        stock.classList.add("sold-out");
+        addButton.disabled = true;
+        addButton.textContent = "Out of Stock";
+    } else {
+        stock.textContent = product.stock <= 5 ? `Low Stock: only ${product.stock} left` : `In stock: ${product.stock}`;
+        if (product.stock <= 5) {
+            stock.classList.add("low");
+        }
+        addButton.disabled = false;
+        addButton.textContent = "Add to Cart";
+    }
+
+    // Color and size choices only need to be built once
+    const colorBox = document.getElementById("colorChoices");
+    if (colorBox.children.length === 0) {
+        product.colors.forEach((color, i) => {
+            colorBox.innerHTML += `
+                <input type="radio" id="color-${i}" name="color" value="${color}" ${i === 0 ? "checked" : ""}>
+                <label for="color-${i}">${color}</label>`;
+        });
+
+        const sizes = product.category === "hats" ? ["One Size"] : ["XS", "S", "M", "L", "XL", "2XL"];
+        const sizeBox = document.getElementById("sizeChoices");
+        sizes.forEach((size, i) => {
+            sizeBox.innerHTML += `
+                <input type="radio" id="size-${i}" name="size" value="${size}" ${size === "M" || sizes.length === 1 ? "checked" : ""}>
+                <label for="size-${i}">${size}</label>`;
+        });
+
+        document.getElementById("productDetails").innerHTML = `
+            <li>Fit: ${capitalize(product.fit)}</li>
+            <li>Material: ${product.material}</li>
+            <li>Colors: ${product.colors.join(", ")}</li>
+            <li>Sizes: ${sizes.length === 1 ? "One Size" : "XS to 2XL"}</li>`;
+
+        document.getElementById("productForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const quantityInput = document.getElementById("quantity");
+            const error = document.getElementById("quantity-error");
+            const quantity = Number(quantityInput.value);
+
+            if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+                error.textContent = "Choose a quantity from 1 to 10.";
+                quantityInput.setAttribute("aria-invalid", "true");
+                return;
+            }
+            if (quantity > product.stock) {
+                error.textContent = `Only ${product.stock} left in stock.`;
+                quantityInput.setAttribute("aria-invalid", "true");
+                return;
+            }
+            error.textContent = "";
+            quantityInput.removeAttribute("aria-invalid");
+
+            const color = document.querySelector('input[name="color"]:checked').value;
+            const size = document.querySelector('input[name="size"]:checked').value;
+            addToCart(product.id, `${color} · ${size}`, quantity);
+        });
+    }
+}
+
+/* =========================================
+   MOBILE MENU
+   The Menu button shows and hides the links
+   on small screens
+========================================= */
+
+const menuToggle = document.querySelector(".menu-toggle");
+if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+        const menu = document.getElementById("mainMenu");
+        const open = menu.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", open);
+    });
+}
+
+/* =========================================
+   NETWORK CONNECTION TEST
+   Reads the page address to show the host,
+   port and protocol. A cookie named
+   zefLastLaunch remembers the last launch.
+========================================= */
+
+function setCookie(name, value, days) {
+    const date = new Date();
+    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+    document.cookie = `${name}=${encodeURIComponent(value)}; expires=${date.toUTCString()}; path=/`;
+}
+
+function getCookie(name) {
+    for (let cookie of document.cookie.split(";")) {
+        cookie = cookie.trim();
+        if (cookie.startsWith(name + "=")) {
+            return decodeURIComponent(cookie.substring(name.length + 1));
+        }
+    }
+    return "";
+}
+
+function runNetworkTest() {
+    const status = document.getElementById("networkStatus");
+    if (!status) {
+        return;
+    }
+
+    const host = location.hostname;
+    const isLocal = host === "localhost" || host === "127.0.0.1";
+    const isFile = location.protocol === "file:";
+
+    // Connection details from the page address
+    document.getElementById("netHost").textContent = host || "None (opened as a file)";
+    document.getElementById("netPort").textContent = location.port || (isFile ? "None (opened as a file)" : "Default port");
+    document.getElementById("netProtocol").textContent = location.protocol.replace(":", "").toUpperCase();
+
+    // Show the previous launch, then save this one
+    const lastLaunch = getCookie("zefLastLaunch");
+    const lastText = document.getElementById("netLastLaunch");
+    const now = new Date().toLocaleString();
+    if (!isFile) {
+        setCookie("zefLastLaunch", now, 30);
+        lastText.textContent = lastLaunch || `${now} (first launch)`;
+    } else {
+        lastText.textContent = "Not saved. Cookies need the page to run on a server.";
+    }
+
+    // Status banner
+    const title = document.getElementById("networkTitle");
+    const message = document.getElementById("networkMessage");
+    status.classList.remove("online", "offline");
+    if (isLocal) {
+        status.classList.add("online");
+        title.textContent = "Local Network Connected";
+        message.textContent = `The store is running on a local server at ${location.host}. Tested ${now}.`;
+    } else if (!isFile) {
+        status.classList.add("online");
+        title.textContent = "Live Website Connected";
+        message.textContent = `The store is hosted online at ${host}. Tested ${now}.`;
+    } else {
+        status.classList.add("offline");
+        title.textContent = "No Network Detected";
+        message.textContent = "This page was opened as a file. Launch it with Live Preview to connect.";
+    }
+}
+
+const netRefresh = document.getElementById("netRefresh");
+if (netRefresh) {
+    netRefresh.addEventListener("click", () => location.reload());
+}
+
+/* =========================================
    START EVERYTHING WHEN THE PAGE LOADS
 ========================================= */
 
 showAllProductGrids();
 refreshCartViews();
+setUpProductPage();
+runNetworkTest();
 setUpCheckout();
 setUpContact();
 setUpSignup();
+
+// Shop All filters rebuild the grid when a choice changes
+const shopFilters = document.getElementById("shopFilters");
+if (shopFilters) {
+    shopFilters.addEventListener("change", showShopAll);
+    shopFilters.addEventListener("submit", event => event.preventDefault());
+}
 
 // Leggings filters rebuild the grid when a choice changes
 const leggingsFilters = document.getElementById("leggingsFilters");

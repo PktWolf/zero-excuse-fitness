@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <!--
-    Assignment: 4.7 Project - Smart Cart
+    Assignment: 5.5 Project - Grand Opening
     Developer: Christopher Cruz
-    Last Updated: December 8, 2026
+    Last Updated: December 13, 2026
     Page: Product (product.html)
-    Purpose: Product page with photos, color and size choices, and Add to Cart.
+    Purpose: Product page built by JavaScript from the products array. Shows the
+             photos, price, stock, color and size choices for the product in the address.
 -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zero Excuse Logo Tee | Zero Excuse Fitness</title>
+    <title>Product | Zero Excuse Fitness</title>
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/script.js" defer></script>
@@ -29,8 +30,12 @@
         <a href="index.html" class="logo">
             <img src="images/logo.png" alt="Zero Excuse Fitness home">
         </a>
+        <!-- Menu button shows and hides the links on small screens -->
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mainMenu">
+            <span class="menu-icon" aria-hidden="true"></span> Menu
+        </button>
         <nav aria-label="Main">
-            <ul class="nav-links">
+            <ul class="nav-links" id="mainMenu">
                 <li><a href="shop.html">Shop All</a></li>
                 <li><a href="men.html">Men</a></li>
                 <li><a href="women.html">Women</a></li>
@@ -47,64 +52,42 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="men.html">Men</a></li>
-                <li aria-current="page">Zero Excuse Logo Tee</li>
+                <li><a href="shop.html">Shop All</a></li>
+                <li aria-current="page" id="crumbName">Product</li>
             </ol>
         </nav>
 
-        <!-- Product details: photos on one side, choices on the other -->
-        <article class="product-detail">
-            <div class="product-photos">
-                <img src="images/logo-tee-front.jpg" alt="Front of the black Zero Excuse Logo Tee with the red, orange and white gorilla logo">
-                <img src="images/logo-tee-back.jpg" alt="Back of the black Zero Excuse Logo Tee with EXCUSE above a large white number 0">
-            </div>
+        <!-- JavaScript reads the product id from the address (product.html?id=logo-tee)
+             and fills in the photos, price, color and size choices below -->
+        <article class="product-detail" id="productDetail">
+            <div class="product-photos" id="productPhotos"></div>
 
             <div class="product-info">
-                <h1>Zero Excuse Logo Tee</h1>
-                <p class="price">$34.99</p>
-                <p>Oversized washed tee with the gorilla-lifter logo on the front and the EXCUSE 0 jersey print on the back. The logo colorway matches each shirt color.</p>
+                <h1 id="productName">Product</h1>
+                <p class="price" id="productPrice"></p>
+                <p id="productDescription"></p>
+                <p class="stock-label" id="productStock"></p>
 
-                <!-- Add to Cart form: sends the choices to the cart page -->
-                <form action="cart.html" method="get" class="product-form">
+                <form class="product-form" id="productForm" novalidate>
                     <fieldset>
                         <legend>Color</legend>
-                        <input type="radio" id="color-black" name="color" value="Washed Black" checked>
-                        <label for="color-black">Washed Black</label>
-                        <input type="radio" id="color-green" name="color" value="Army Green">
-                        <label for="color-green">Army Green</label>
-                        <input type="radio" id="color-grey" name="color" value="Grey">
-                        <label for="color-grey">Grey</label>
+                        <div class="choice-row" id="colorChoices"></div>
                     </fieldset>
 
                     <fieldset>
                         <legend>Size</legend>
-                        <input type="radio" id="size-s" name="size" value="S">
-                        <label for="size-s">S</label>
-                        <input type="radio" id="size-m" name="size" value="M">
-                        <label for="size-m">M</label>
-                        <input type="radio" id="size-l" name="size" value="L" checked>
-                        <label for="size-l">L</label>
-                        <input type="radio" id="size-xl" name="size" value="XL">
-                        <label for="size-xl">XL</label>
-                        <input type="radio" id="size-2xl" name="size" value="2XL">
-                        <label for="size-2xl">2XL</label>
-                        <input type="radio" id="size-3xl" name="size" value="3XL">
-                        <label for="size-3xl">3XL</label>
+                        <div class="choice-row" id="sizeChoices"></div>
                     </fieldset>
 
                     <label for="quantity">Quantity</label>
                     <input type="number" id="quantity" name="quantity" value="1" min="1" max="10">
+                    <p class="error" id="quantity-error" aria-live="polite"></p>
 
-                    <button type="submit" class="button">Add to Cart</button>
+                    <button type="submit" class="button" id="productAdd">Add to Cart</button>
                 </form>
 
-                <!-- Product details list -->
                 <h2>Details</h2>
-                <ul class="detail-list">
-                    <li>Fit: Oversized</li>
-                    <li>Material: 100% cotton, garment washed</li>
-                    <li>Sizes: S&ndash;3XL</li>
-                </ul>
+                <ul class="detail-list" id="productDetails"></ul>
             </div>
         </article>
     </main>
@@ -120,6 +103,7 @@
                 <li><a href="about.html">Our Story</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="cart.html">Cart</a></li>
+                <li><a href="network.html">Network Test</a></li>
             </ul>
         </nav>
         <p>No excuses. Just work.</p>

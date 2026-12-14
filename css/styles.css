@@ -1,12 +1,13 @@
 /*
-    Assignment: 4.7 Project - Smart Cart
+    Assignment: 5.5 Project - Grand Opening
     Developer: Christopher Cruz
-    Last Updated: December 8, 2026
+    Last Updated: December 13, 2026
     File: styles.css
     Purpose: One shared stylesheet for every page of the Zero Excuse Fitness
              store. Applies the brand theme from the proposal and a
              responsive layout for phone, tablet and desktop. Also styles the
-             cart controls, out of stock items and add to cart feedback.
+             cart controls, out of stock items and add to cart feedback,
+             the mobile menu, photo flip, hero zoom and Network Test page.
 */
 
 /* ========================================
@@ -269,9 +270,21 @@ select:focus {
     width: 45%;
 }
 
-.hero-image img {
+.hero-image {
+    overflow: hidden; /* Keeps the zoom inside the frame */
     border-radius: 8px;
     border: 3px solid var(--charcoal);
+}
+
+/* Slow zoom on the hero photo */
+.hero-image img {
+    display: block;
+    animation: slowZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
 }
 
 .eyebrow {
@@ -326,13 +339,15 @@ select:focus {
     border: 2px solid var(--charcoal);
 }
 
-/* Photo tiles: lifestyle photos will replace these gradients */
+/* Photo tiles: a dark fade at the bottom keeps the white label readable */
 .tile-men {
-    background: linear-gradient(135deg, var(--charcoal), #3A2A10);
+    background: linear-gradient(to top, rgba(13, 13, 13, 0.9), rgba(13, 13, 13, 0.1) 60%),
+                url("../images/washed-hoodie.jpg") center / cover;
 }
 
 .tile-women {
-    background: linear-gradient(135deg, var(--charcoal), #3A1212);
+    background: linear-gradient(to top, rgba(13, 13, 13, 0.9), rgba(13, 13, 13, 0.1) 60%),
+                url("../images/high-waist-leggings.jpg") center / cover;
 }
 
 .tile:hover {
@@ -1248,5 +1263,228 @@ textarea[aria-invalid="true"] {
     .qty-btn {
         width: 30px;
         height: 30px;
+    }
+}
+
+/* ========================================
+   5.5 GRAND OPENING ADDITIONS
+======================================== */
+
+/* ---------- Mobile menu ---------- */
+
+.menu-toggle {
+    display: none; /* Only shows on small screens */
+    background: none;
+    color: var(--chalk-white);
+    border: 2px solid var(--excuse-orange);
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* Three-line icon drawn with CSS */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    background-color: var(--excuse-orange);
+    position: relative;
+    vertical-align: middle;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-icon::before { top: -6px; }
+.menu-icon::after { top: 6px; }
+
+@media (max-width: 700px) {
+    .site-header {
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    .site-header nav {
+        width: 100%;
+    }
+
+    /* Links are hidden until the Menu button opens them */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding-bottom: 10px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid #333;
+    }
+}
+
+/* ---------- Front/back photo flip ---------- */
+
+.photo-flip {
+    position: relative;
+    display: block;
+}
+
+.photo-flip .photo-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Hover with a mouse, or focus with a keyboard, shows the back */
+.product-card a:hover .photo-back,
+.product-card a:focus .photo-back {
+    opacity: 1;
+}
+
+/* ---------- Product page choices ---------- */
+
+.choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.choice-row input {
+    position: absolute;
+    opacity: 0; /* Hidden but still reachable by keyboard */
+}
+
+.choice-row label {
+    border: 2px solid var(--steel-grey);
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.choice-row input:checked + label {
+    border-color: var(--excuse-orange);
+    color: var(--excuse-orange);
+}
+
+.choice-row input:focus + label {
+    outline: 3px solid var(--excuse-orange);
+    outline-offset: 2px;
+}
+
+/* Fields with an error get a red border */
+input[aria-invalid="true"] {
+    border-color: #FF6B6B;
+}
+
+/* ---------- Network Connection Test ---------- */
+
+.network-status {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 30px 0;
+    padding: 20px 24px;
+    background-color: var(--charcoal);
+    border-left: 6px solid var(--steel-grey);
+    border-radius: 8px;
+}
+
+.network-status h2 {
+    margin: 0 0 6px;
+}
+
+.network-status p {
+    margin: 0;
+}
+
+/* Status light */
+.network-light {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--steel-grey);
+}
+
+.network-status.online {
+    border-left-color: #2ECC71;
+}
+
+.network-status.online .network-light {
+    background-color: #2ECC71;
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+.network-status.offline {
+    border-left-color: var(--zero-red);
+}
+
+.network-status.offline .network-light {
+    background-color: var(--zero-red);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+    50% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+}
+
+.network-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.network-card {
+    background-color: var(--charcoal);
+    border-top: 3px solid var(--excuse-orange);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.network-card h3 {
+    margin: 0 0 10px;
+    color: var(--steel-grey);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.network-card p {
+    margin: 0;
+    font-family: monospace;
+    font-size: 1.3rem;
+    color: var(--excuse-orange);
+    word-break: break-word;
+}
+
+/* ---------- Reduced motion ---------- */
+
+/* Shoppers who turn off motion in their settings get no zoom, pulse or fades */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
