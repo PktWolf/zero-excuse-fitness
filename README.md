@@ -4,6 +4,7 @@
 - **Course:** SDC260 Web Development I
 - **Started:** November 13, 2026
 - **Current milestone:** 5.5 Grand Opening (December 13, 2026)
+- **Live site:** https://pktwolf.github.io/zero-excuse-fitness/
 
 ## Purpose
 
@@ -12,6 +13,8 @@ Zero Excuse Fitness is a gym apparel brand built around one message: no excuses,
 The site is built by hand with HTML, CSS and JavaScript, with no frameworks. It is designed to be accessible, with readable color contrast (at least 4.5:1), a skip link, visible focus outlines, keyboard-friendly controls, a reduced-motion mode and alt text on every product image.
 
 ## How to Run It
+
+Visit the live site, or run it locally:
 
 1. Clone or download this repository.
 2. Open the folder in VS Code.
@@ -150,7 +153,7 @@ About 53 hours planned over five weeks: HTML first (the frame), then CSS (the fi
 - [x] Gender (line) and fit filters on Shop All (3 hrs)
 - [x] Product page built from the products array for all 14 products, with color, size and quantity
 - [x] Test every link and image alt text; test on a local server and from the file (2 hrs)
-- [ ] Publish with GitHub Pages (turn on in the repo's Settings → Pages)
+- [x] Publish with GitHub Pages (live at https://pktwolf.github.io/zero-excuse-fitness/)
 
 ### Phase 2 (after the course)
 - Swap the product photo when a garment color is picked (needs a photo for each color)
